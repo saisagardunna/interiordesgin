@@ -21,8 +21,10 @@ import {
   LayoutGrid,
   Layers,
 } from 'lucide-react'
+import { PageHero } from '@/components/Motion'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import ImageBreak from '@/components/ImageBreak'
 import { RevealSection } from '@/components/ScrollAnimation'
 
 export interface BrandItem {
@@ -56,7 +58,7 @@ const brandCategoriesData: BrandCategoryGroup[] = [
       { name: 'Duro Ply', category: 'Ply Brands', logoUrl: '/brands-assets/PLY_Brands/Bold DURO Logo with Red Accent.png', specialty: 'Duroflex Superior Veneered & Blockboards', origin: 'India', tag: 'High-Density Core', description: 'Select hardwood blockboards crafted with 100% pine core treated for anti-warp structural longevity.' },
       { name: 'Merino Ply', category: 'Ply Brands', logoUrl: '/brands-assets/PLY_Brands/Merino Sailing Emblem Logo.png', specialty: 'High-Density Architectural Structural Plywood', origin: 'India', tag: 'Termite Proof', description: 'Vacuum-pressure impregnated with organo-phosphorus compounds for lifetime termite and borer defense.' },
       { name: 'Kitply', category: 'Ply Brands', logoUrl: '/brands-assets/PLY_Brands/Kitply Eco Woodmark Logo.png', specialty: 'Fire Retardant & Marine Grade Phenolic Board', origin: 'India', tag: 'Fire Safe', description: 'FR-grade fire retardant marine plywood engineered to prevent flame propagation in commercial kitchen fit-outs.' },
-      { name: 'Gurjan Ply', category: 'Ply Brands', logoUrl: '/brands-assets/PLY_Brands/Gurjanr Eco Wood Logo.png', specialty: '100% Imported Gurjan Core Hardwood Substrate', origin: 'Imported', tag: '100% Hardwood', description: 'High density face and core veneers sourced from certified sustainable Southeast Asian hardwood reserves.' },
+      { name: 'Gurjan Ply', category: 'Ply Brands', logoUrl: '/brands-assets/PLY_Brands/Gurjan® Eco Wood Logo.png', specialty: '100% Imported Gurjan Core Hardwood Substrate', origin: 'Imported', tag: '100% Hardwood', description: 'High density face and core veneers sourced from certified sustainable Southeast Asian hardwood reserves.' },
     ],
   },
   {
@@ -192,41 +194,28 @@ export default function BrandsPage() {
   }
 
   return (
-    <main className="brands-page min-h-screen w-full bg-white text-neutral-900 selection:bg-[#b89768] selection:text-white flex flex-col justify-between overflow-x-hidden relative">
+    <main className="brands-page min-h-screen w-full bg-white text-neutral-900 selection:bg-[#1c211e] selection:text-[#f3f0ea] flex flex-col justify-between overflow-x-hidden relative">
       <Navbar />
 
-      <div className="pt-20">
-        {/* Luxury Hero Header on White Background */}
-        <section className="relative py-20 lg:py-28 px-6 md:px-16 border-b border-neutral-100 bg-gradient-to-b from-neutral-50 via-white to-white">
-          <div className="max-w-[1440px] mx-auto">
-            <RevealSection className="max-w-4xl space-y-6">
-              <div className="font-mono text-xs uppercase tracking-[0.25em] text-[#b89768] font-bold">
-                <span>ARCHITECTURAL MATERIAL PARTNERS &amp; ALLIANCES</span>
-              </div>
-
-              <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-neutral-900 tracking-tight leading-[1.1]">
-                Curated Brands &amp; <br />
-                <i className="font-serif italic text-[#b89768]">Material Leaders.</i>
-              </h1>
-
-              <p className="text-base sm:text-lg text-neutral-600 leading-relaxed font-light max-w-2xl">
-                Every space crafted by SAID Studio is built using 100% authentic, factory-warranted materials from world-renowned architectural leaders in hardware, sanitaryware, plywood, electricals, and surface finishes.
-              </p>
-
-              <div className="flex flex-wrap items-center gap-8 pt-6 border-t border-neutral-200 text-xs font-mono uppercase tracking-widest text-neutral-600">
-                <div className="flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-[#b89768]" /> 100% Verified Partners ({allBrands.length}+ Brands)
-                </div>
-                <div className="flex items-center gap-2">
-                  <Award className="w-4 h-4 text-[#b89768]" /> IS:710 Marine Ply &amp; HDHMR Core
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#b89768]" /> Kohler, Grohe, Blum &amp; Asian Paints
-                </div>
-              </div>
-            </RevealSection>
+      <div>
+        <PageHero
+          label="Architectural material partners & alliances"
+          lines={['Curated brands &', 'material leaders.']}
+          image="/images/kitchen-detail.png"
+          intro="Every space crafted by SAID Studio is built using 100% authentic, factory-warranted materials from world-renowned architectural leaders in hardware, sanitaryware, plywood, electricals, and surface finishes."
+        >
+          <div className="flex flex-wrap items-center gap-x-10 gap-y-3 text-sm text-[var(--muted)]">
+            <span className="flex items-center gap-2">
+              <ShieldCheck className="w-4 h-4 text-[var(--brass-deep)]" /> 100% verified partners ({allBrands.length}+ brands)
+            </span>
+            <span className="flex items-center gap-2">
+              <Award className="w-4 h-4 text-[var(--brass-deep)]" /> IS:710 marine ply &amp; HDHMR core
+            </span>
+            <span className="flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-[var(--brass-deep)]" /> Kohler, Grohe, Blum &amp; Asian Paints
+            </span>
           </div>
-        </section>
+        </PageHero>
 
         {/* Master Showcase Banner (Continuous Auto Marquee Slider) */}
         <section className="py-10 bg-neutral-50 border-y border-neutral-100 overflow-hidden select-none relative group">
@@ -243,10 +232,10 @@ export default function BrandsPage() {
               <div
                 key={`master-${b.name}-${idx}`}
                 onClick={() => setSelectedBrand(b)}
-                className="w-[200px] sm:w-[250px] h-[110px] sm:h-[130px] bg-white border border-[#e8e4dc] hover:border-[#8f6530] rounded-xs p-5 shrink-0 flex items-center justify-center transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 group/masterlogo relative cursor-pointer"
+                className="w-[200px] sm:w-[250px] h-[110px] sm:h-[130px] bg-white border border-[#e2ddd3] hover:border-[#8a6531] rounded-xs p-5 shrink-0 flex items-center justify-center transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 group/masterlogo relative cursor-pointer"
               >
                 {/* Subtle Radial Glow on Hover */}
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,#b89768_0%,transparent_70%)] opacity-0 group-hover/masterlogo:opacity-20 transition-opacity duration-300 rounded-full blur-md" />
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,#c8a165_0%,transparent_70%)] opacity-0 group-hover/masterlogo:opacity-20 transition-opacity duration-300 rounded-full blur-md" />
                 
                 <img
                   src={encodeURI(b.logoUrl)}
@@ -266,8 +255,8 @@ export default function BrandsPage() {
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-neutral-200 pb-8">
             {/* Category Filter Tabs */}
             <div className="flex items-center gap-2 overflow-x-auto pb-2 lg:pb-0 scrollbar-none">
-              <span className="font-mono text-xs uppercase tracking-widest text-[#b89768] font-bold flex items-center gap-2 shrink-0 mr-2">
-                <Filter className="w-4 h-4 text-[#b89768]" /> Categories:
+              <span className="font-mono text-xs uppercase tracking-widest text-[#8a6531] font-bold flex items-center gap-2 shrink-0 mr-2">
+                <Filter className="w-4 h-4 text-[#8a6531]" /> Categories:
               </span>
 
               <button
@@ -309,7 +298,7 @@ export default function BrandsPage() {
                   }`}
                   title="Auto Moving Logo Marquee"
                 >
-                  <Layers className="w-3.5 h-3.5 text-[#b89768]" />
+                  <Layers className="w-3.5 h-3.5 text-[#c8a165]" />
                   <span>Marquee</span>
                 </button>
                 <button
@@ -321,7 +310,7 @@ export default function BrandsPage() {
                   }`}
                   title="Static Clean Logo Grid"
                 >
-                  <LayoutGrid className="w-3.5 h-3.5 text-[#b89768]" />
+                  <LayoutGrid className="w-3.5 h-3.5 text-[#c8a165]" />
                   <span>Grid</span>
                 </button>
               </div>
@@ -351,7 +340,7 @@ export default function BrandsPage() {
                       setActiveTab('All')
                       setSearchQuery('')
                     }}
-                    className="text-xs uppercase tracking-widest text-[#b89768] font-bold underline"
+                    className="text-xs uppercase tracking-widest text-[#8a6531] font-bold underline"
                   >
                     Reset Search Filters
                   </button>
@@ -367,10 +356,10 @@ export default function BrandsPage() {
                         {/* Category Row Header */}
                         <div className="flex items-center justify-between border-b border-neutral-200 pb-3">
                           <div>
-                            <span className="font-mono text-xs text-[#b89768] uppercase tracking-[0.2em] font-bold block mb-1">
+                            <span className="font-mono text-xs text-[#8a6531] uppercase tracking-[0.2em] font-bold block mb-1">
                               {group.shortTitle} CATEGORY
                             </span>
-                            <h2 className="font-serif text-lg md:text-xl font-medium text-neutral-900">
+                            <h2 className="font-serif font-medium text-neutral-900 text-[clamp(2.2rem,4.4vw,4.2rem)] leading-[1.02] tracking-[-0.03em]">
                               {group.title}
                             </h2>
                           </div>
@@ -394,11 +383,11 @@ export default function BrandsPage() {
                                 <div
                                   key={`${group.id}-${brand.name}-${bIdx}`}
                                   onClick={() => setSelectedBrand(brand)}
-                                  className="w-[200px] sm:w-[250px] h-[110px] sm:h-[130px] bg-white border border-[#e8e4dc] hover:border-[#8f6530] rounded-xs p-5 shrink-0 flex items-center justify-center transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 group/logo relative cursor-pointer"
+                                  className="w-[200px] sm:w-[250px] h-[110px] sm:h-[130px] bg-white border border-[#e2ddd3] hover:border-[#8a6531] rounded-xs p-5 shrink-0 flex items-center justify-center transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 group/logo relative cursor-pointer"
                                   title={`Click to view ${brand.name} details`}
                                 >
                                   {/* Soft Radial Backlight on Hover */}
-                                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,#b89768_0%,transparent_70%)] opacity-0 group-hover/logo:opacity-25 transition-opacity duration-300 blur-sm rounded-full" />
+                                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,#c8a165_0%,transparent_70%)] opacity-0 group-hover/logo:opacity-25 transition-opacity duration-300 blur-sm rounded-full" />
 
                                   <img
                                     src={encodeURI(brand.logoUrl)}
@@ -430,10 +419,10 @@ export default function BrandsPage() {
               {filteredGroups.map((group) => (
                 <div key={group.id} className="space-y-8">
                   <div className="border-b border-neutral-200 pb-3">
-                    <span className="font-mono text-xs text-[#b89768] uppercase tracking-[0.2em] font-bold block mb-1">
+                    <span className="font-mono text-xs text-[#c8a165] uppercase tracking-[0.2em] font-bold block mb-1">
                       {group.shortTitle}
                     </span>
-                    <h2 className="font-serif text-lg md:text-xl font-medium text-neutral-900">
+                    <h2 className="font-serif font-medium text-neutral-900 text-[clamp(2.2rem,4.4vw,4.2rem)] leading-[1.02] tracking-[-0.03em]">
                       {group.title}
                     </h2>
                   </div>
@@ -443,7 +432,7 @@ export default function BrandsPage() {
                       <div
                         key={brand.name}
                         onClick={() => setSelectedBrand(brand)}
-                        className="p-6 bg-neutral-50 hover:bg-white border border-neutral-200 hover:border-[#b89768] hover:shadow-xl rounded-2xl flex flex-col items-center justify-center min-h-[140px] cursor-pointer transition-all duration-300 group/gridcard"
+                        className="p-6 bg-neutral-50 hover:bg-white border border-neutral-200 hover:border-[#c8a165] hover:shadow-xl rounded-2xl flex flex-col items-center justify-center min-h-[140px] cursor-pointer transition-all duration-300 group/gridcard"
                       >
                         <img
                           src={encodeURI(brand.logoUrl)}
@@ -459,54 +448,7 @@ export default function BrandsPage() {
           )}
         </section>
 
-        {/* Floating Speed & Movement Control Dock */}
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 bg-neutral-900/90 backdrop-blur-md border border-neutral-700/80 text-white px-5 py-2.5 rounded-full shadow-2xl flex items-center gap-4 text-xs font-mono select-none">
-          <button
-            onClick={() => setIsPlaying(!isPlaying)}
-            className="flex items-center gap-1.5 hover:text-[#b89768] transition-colors cursor-pointer"
-            title={isPlaying ? 'Pause Auto Scroll' : 'Play Auto Scroll'}
-          >
-            {isPlaying ? (
-              <>
-                <Pause className="w-3.5 h-3.5 text-[#b89768]" /> Pause
-              </>
-            ) : (
-              <>
-                <Play className="w-3.5 h-3.5 text-[#b89768]" /> Play
-              </>
-            )}
-          </button>
 
-          <span className="w-px h-4 bg-neutral-700" />
-
-          <div className="flex items-center gap-2">
-            <Zap className="w-3.5 h-3.5 text-[#b89768]" />
-            <button
-              onClick={() => setSpeed('slow')}
-              className={`px-2 py-0.5 rounded transition-all ${
-                speed === 'slow' ? 'bg-[#b89768] text-white font-bold' : 'text-neutral-400 hover:text-white'
-              }`}
-            >
-              Slow
-            </button>
-            <button
-              onClick={() => setSpeed('normal')}
-              className={`px-2 py-0.5 rounded transition-all ${
-                speed === 'normal' ? 'bg-[#b89768] text-white font-bold' : 'text-neutral-400 hover:text-white'
-              }`}
-            >
-              Normal
-            </button>
-            <button
-              onClick={() => setSpeed('fast')}
-              className={`px-2 py-0.5 rounded transition-all ${
-                speed === 'fast' ? 'bg-[#b89768] text-white font-bold' : 'text-neutral-400 hover:text-white'
-              }`}
-            >
-              Fast
-            </button>
-          </div>
-        </div>
 
         {/* Luxury Brand Details Lightbox Modal */}
         {selectedBrand && (
@@ -533,18 +475,18 @@ export default function BrandsPage() {
 
               <div className="space-y-3">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 bg-[#b89768]/15 text-[#b89768] border border-[#b89768]/30 rounded-full font-bold">
+                  <span className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 bg-[#c8a165]/15 text-[#c8a165] border border-[#c8a165]/30 rounded-full font-bold">
                     {selectedBrand.tag || 'Verified Partner'}
                   </span>
                   <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-400 flex items-center gap-1">
-                    <Globe className="w-3 h-3 text-[#b89768]" /> {selectedBrand.origin || 'Certified Partner'}
+                    <Globe className="w-3 h-3 text-[#c8a165]" /> {selectedBrand.origin || 'Certified Partner'}
                   </span>
                 </div>
 
                 <h3 className="font-serif text-xl sm:text-2xl font-semibold text-neutral-900">
                   {selectedBrand.name}
                 </h3>
-                <p className="text-xs font-mono uppercase tracking-widest text-[#b89768] font-bold">
+                <p className="text-xs font-mono uppercase tracking-widest text-[#c8a165] font-bold">
                   {selectedBrand.specialty}
                 </p>
                 <p className="text-sm text-neutral-600 leading-relaxed font-light">
@@ -556,6 +498,15 @@ export default function BrandsPage() {
           </div>
         )}
       </div>
+
+      <ImageBreak
+        src="/images/walnut/walnut_2.jpg"
+        alt="Walnut joinery detail"
+        label="Materials we trust"
+        title="Crafted with partners who *last.*"
+        caption="Hardware, laminates, stone and lighting from brands we have specified for years."
+        cta={{ label: 'Talk to a designer', href: '/contact' }}
+      />
 
       <Footer />
     </main>

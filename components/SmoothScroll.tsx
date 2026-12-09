@@ -21,12 +21,14 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
       touchMultiplier: 1.8,
     })
 
+    let rafId = 0
     function raf(time: number) {
       lenis.raf(time)
-      requestAnimationFrame(raf)
+      rafId = requestAnimationFrame(raf)
     }
 
-    const rafId = requestAnimationFrame(raf)
+    rafId = requestAnimationFrame(raf)
+    ;(window as unknown as { __lenis?: Lenis }).__lenis = lenis
 
     const handleScroll = () => {
       if (window.scrollY > 400) {
@@ -40,6 +42,7 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
 
     return () => {
       cancelAnimationFrame(rafId)
+      rafId = 0
       window.removeEventListener('scroll', handleScroll)
       lenis.destroy()
     }
@@ -61,7 +64,7 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
           exit={{ opacity: 0, scale: 0.8 }}
           onClick={scrollToTop}
           aria-label="Scroll to top"
-          className="fixed bottom-6 left-6 z-40 w-11 h-11 bg-[#141414]/90 hover:bg-[#8f6530] text-[#b89768] hover:text-white border border-[#2e2a24] rounded-full shadow-2xl backdrop-blur-md flex items-center justify-center transition-all duration-300 group cursor-pointer"
+          className="fixed bottom-6 left-6 z-40 w-12 h-12 bg-[var(--kadappa)] hover:bg-[var(--brass-deep)] text-[var(--chalk)] rounded-full shadow-[0_10px_30px_-10px_rgba(28,33,30,.5)] flex items-center justify-center transition-colors duration-500 group cursor-pointer"
         >
           <ArrowUp className="w-4 h-4 group-hover:-translate-y-0.5 transition-transform duration-200" />
         </motion.button>

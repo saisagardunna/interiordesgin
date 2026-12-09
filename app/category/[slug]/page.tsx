@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowLeft, ArrowUpRight, Filter } from 'lucide-react'
+import { PageHero } from '@/components/Motion'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { RevealSection, SharpPhotoFrame, StaggerContainer, StaggerItem } from '@/components/ScrollAnimation'
@@ -84,38 +85,20 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
   const data = categoryData[catKey] ?? categoryData['design']
 
   return (
-    <main className="category-page min-h-screen bg-[#faf8f5] text-[#171717] selection:bg-[#b89768] selection:text-white flex flex-col justify-between">
+    <main className="category-page min-h-screen bg-[#f3f0ea] text-[#1c211e] selection:bg-[#1c211e] selection:text-[#f3f0ea] flex flex-col justify-between">
       <Navbar />
 
-      {/* Category Hero Header */}
-      <section className="px-6 md:px-16 lg:px-24 pt-20 pb-16 w-full border-b border-[#dfd8cb] bg-white">
-        <div className="max-w-5xl">
-          <RevealSection delay={0.1}>
-            <p className="eyebrow flex items-center gap-2 text-xs tracking-[0.2em] font-mono text-[#8f6530] uppercase mb-4 font-bold">
-              <span className="w-2 h-2 rounded-full bg-[#8f6530]" />
-              EDITORIAL CATEGORY / {data.title.toUpperCase()}
-            </p>
-          </RevealSection>
-
-          <RevealSection delay={0.2} distance={30}>
-            <h1 className="font-serif text-6xl sm:text-7xl md:text-8xl font-normal leading-[0.9] text-[#171717] mb-6">
-              {data.title} <i className="font-serif italic text-[#8f6530]">&amp; Space.</i>
-            </h1>
-          </RevealSection>
-
-          <RevealSection delay={0.3}>
-            <p className="text-[#4e4a43] text-lg md:text-xl leading-relaxed border-l-2 border-[#8f6530] pl-6 font-normal max-w-2xl">
-              {data.description}
-            </p>
-          </RevealSection>
-        </div>
-      </section>
+      <PageHero
+        label="Editorial category"
+        lines={[data.title, '& space.']}
+        intro={data.description}
+      />
 
       {/* Category Projects Grid */}
-      <section className="px-6 md:px-16 lg:px-24 py-24 w-full bg-[#faf8f5]">
+      <section className="px-6 md:px-16 lg:px-24 py-24 w-full bg-[#f3f0ea]">
         <div className="max-w-[1440px] mx-auto">
-          <div className="mb-12 flex items-center justify-between border-b border-[#dfd8cb] pb-4">
-            <span className="font-mono text-xs uppercase tracking-widest text-[#8f6530] font-bold">
+          <div className="mb-12 flex items-center justify-between border-b border-[#e2ddd3] pb-4">
+            <span className="font-mono text-xs uppercase tracking-widest text-[#8a6531] font-bold">
               {data.projects.length} CURATED PROJECTS IN {data.title.toUpperCase()}
             </span>
             <div className="flex flex-wrap gap-2.5 font-mono text-xs uppercase tracking-widest font-normal">
@@ -127,12 +110,12 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
                     href={`/category/${key}`}
                     className={`px-3.5 py-1.5 rounded-full border transition-all duration-300 flex items-center gap-1.5 ${
                       isActive
-                        ? 'bg-[#171717] !text-white border-[#171717] shadow-md scale-[1.04] font-semibold'
-                        : 'bg-white text-[#333333] border-[#dfd8cb] hover:border-[#b89768] hover:text-[#b89768] hover:scale-[1.02]'
+                        ? 'bg-[#1c211e] !text-white border-[#1c211e] shadow-md scale-[1.04] font-semibold'
+                        : 'bg-white text-[#333333] border-[#e2ddd3] hover:border-[#c8a165] hover:text-[#c8a165] hover:scale-[1.02]'
                     }`}
                   >
                     {isActive && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#b89768] animate-pulse" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#c8a165] animate-pulse" />
                     )}
                     <span className={isActive ? '!text-white font-semibold' : ''}>
                       {key.toUpperCase()}
@@ -156,15 +139,15 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
                       className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-end p-5">
-                      <span className="w-10 h-10 bg-white text-[#171717] rounded-full flex items-center justify-center shadow-lg transform translate-y-3 group-hover:translate-y-0 transition-transform duration-500">
+                      <span className="w-10 h-10 bg-white text-[#1c211e] rounded-full flex items-center justify-center shadow-lg transform translate-y-3 group-hover:translate-y-0 transition-transform duration-500">
                         <ArrowUpRight className="w-5 h-5" />
                       </span>
                     </div>
                   </SharpPhotoFrame>
 
-                  <div className="project-meta pt-4 mt-3 border-t border-[#dfd8cb] flex justify-between items-start gap-4">
+                  <div className="project-meta pt-4 mt-3 border-t border-[#e2ddd3] flex justify-between items-start gap-4">
                     <div>
-                      <h3 className="font-serif text-2xl font-normal text-[#171717] group-hover:text-[#8f6530] transition-colors">
+                      <h3 className="font-serif text-2xl font-normal text-[#1c211e] group-hover:text-[#8a6531] transition-colors">
                         {project.title}
                       </h3>
                       <p className="font-mono text-xs uppercase tracking-widest text-[#6b6459] mt-1 font-semibold">
@@ -180,15 +163,15 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
       </section>
 
       {/* Bottom CTA */}
-      <section className="bg-[#f4efe6] py-24 px-6 md:px-16 border-t border-[#dfd8cb] w-full text-center">
+      <section className="bg-[#ece8e0] py-24 px-6 md:px-16 border-t border-[#e2ddd3] w-full text-center">
         <div className="max-w-3xl mx-auto">
-          <p className="font-mono text-xs uppercase tracking-widest text-[#8f6530] font-bold mb-3">HAVE A PROJECT IN MIND?</p>
-          <h2 className="font-serif text-4xl md:text-6xl font-normal text-[#171717] mb-8">
-            Let&apos;s create something <i className="font-serif italic text-[#8f6530]">lasting.</i>
+          <p className="font-mono text-xs uppercase tracking-widest text-[#8a6531] font-bold mb-3">HAVE A PROJECT IN MIND?</p>
+          <h2 className="font-serif font-normal text-[#1c211e] mb-8 text-[clamp(2.2rem,4.4vw,4.2rem)] leading-[1.02] tracking-[-0.03em]">
+            Let&apos;s create something <i className="font-serif italic">lasting.</i>
           </h2>
           <Link
             href={`/contact?category=${encodeURIComponent(data.title)}`}
-            className="button bg-[#171717] text-white px-8 py-4 font-mono text-xs uppercase tracking-widest font-bold inline-flex items-center gap-3 hover:bg-[#8f6530] transition-colors"
+            className="s-btn s-btn-dark"
           >
             Start a project in {data.title} <ArrowUpRight className="w-4 h-4" />
           </Link>

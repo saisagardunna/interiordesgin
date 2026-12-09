@@ -72,7 +72,7 @@ export const siteConfig = {
     },
     {
       id: '03',
-      title: 'Mukunda Nilayam (3D Architectural Renders)',
+      title: 'Mukunda Nilayam',
       category: 'Residential',
       meta: 'Hyderabad · Luxury Residence Renders · 2026',
       image: '/images/mukunda-nilayam/mukunda-1.jpg',

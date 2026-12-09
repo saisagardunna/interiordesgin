@@ -17,7 +17,7 @@ export default function HeadphoneScroll({
   framePrefix = '/frames/frame_',
   frameExtension = '.jpg',
   digits = 3,
-  bgColor = '#050505',
+  bgColor = '#1c211e',
 }: HeadphoneScrollProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -232,12 +232,12 @@ export default function HeadphoneScroll({
   return (
     <div
       ref={containerRef}
-      className="relative w-full text-white font-sans bg-[#050505] touch-pan-y"
+      className="relative w-full text-white font-sans bg-[#1c211e] touch-pan-y"
       style={{ height: '130vh' }}
     >
       {/* Preloader */}
       {!isLoaded && (
-        <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#050505] text-white">
+        <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#1c211e] text-white">
           <div className="relative flex items-center justify-center mb-6">
             <div className="w-14 h-14 border-2 border-white/10 border-t-white rounded-full animate-spin" />
             <Sparkles className="absolute w-5 h-5 text-white/80 animate-pulse" />
@@ -250,7 +250,7 @@ export default function HeadphoneScroll({
       )}
 
       {/* Sticky Canvas Container */}
-      <div className="sticky top-0 h-screen w-full overflow-hidden bg-[#050505]">
+      <div className="sticky top-0 h-screen w-full overflow-hidden bg-[#1c211e]">
         <canvas
           ref={canvasRef}
           className="absolute inset-0 w-full h-full block will-change-transform"
@@ -280,7 +280,7 @@ export default function HeadphoneScroll({
           style={{ opacity: text30Opacity, y: text30Y }}
           className="absolute inset-0 flex flex-col justify-center items-start px-8 md:px-20 lg:px-32 max-w-3xl pointer-events-none z-20"
         >
-          <span className="text-xs uppercase tracking-[0.3em] text-emerald-400 font-mono mb-3 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
+          <span className="s-label mb-3">
             01 / Spatial Flow
           </span>
           <h2 className="text-4xl md:text-6xl font-light tracking-tight text-white leading-tight drop-shadow-[0_4px_20px_rgba(0,0,0,0.9)]">

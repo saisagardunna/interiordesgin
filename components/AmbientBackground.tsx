@@ -17,7 +17,7 @@ export default function AmbientBackground() {
           repeat: Infinity,
           ease: 'easeInOut',
         }}
-        className="absolute -top-[20%] -right-[10%] w-[65vw] h-[65vw] max-w-[900px] max-h-[900px] rounded-full bg-gradient-to-br from-[#b89768]/12 via-[#c9c0b2]/8 to-transparent blur-[130px] dark:from-[#b89768]/15 dark:via-[#1a1714]/10 dark:to-transparent"
+        className="absolute -top-[20%] -right-[10%] w-[65vw] h-[65vw] max-w-[900px] max-h-[900px] rounded-full bg-gradient-to-br from-[#c8a165]/12 via-[#c9c0b2]/8 to-transparent blur-[130px] dark:from-[#c8a165]/15 dark:via-[#1a1714]/10 dark:to-transparent"
       />
 
       {/* Soft Ambient Floating Glow 2 - Bottom Left Soft Stone */}
@@ -32,7 +32,7 @@ export default function AmbientBackground() {
           repeat: Infinity,
           ease: 'easeInOut',
         }}
-        className="absolute top-[45%] -left-[15%] w-[60vw] h-[60vw] max-w-[850px] max-h-[850px] rounded-full bg-gradient-to-tr from-[#c9c0b2]/15 via-[#b89768]/8 to-transparent blur-[140px] dark:from-[#141414]/40 dark:via-[#b89768]/10 dark:to-transparent"
+        className="absolute top-[45%] -left-[15%] w-[60vw] h-[60vw] max-w-[850px] max-h-[850px] rounded-full bg-gradient-to-tr from-[#c9c0b2]/15 via-[#c8a165]/8 to-transparent blur-[140px] dark:from-[#1c211e]/40 dark:via-[#c8a165]/10 dark:to-transparent"
       />
 
       {/* Soft Ambient Floating Glow 3 - Bottom Right Ivory/Bronze Accent */}
@@ -47,7 +47,7 @@ export default function AmbientBackground() {
           repeat: Infinity,
           ease: 'easeInOut',
         }}
-        className="absolute -bottom-[10%] right-[15%] w-[50vw] h-[50vw] max-w-[700px] max-h-[700px] rounded-full bg-gradient-to-tl from-[#b89768]/10 via-transparent to-transparent blur-[120px]"
+        className="absolute -bottom-[10%] right-[15%] w-[50vw] h-[50vw] max-w-[700px] max-h-[700px] rounded-full bg-gradient-to-tl from-[#c8a165]/10 via-transparent to-transparent blur-[120px]"
       />
 
       {/* Fine Architectural Grain/Noise Texture Overlay */}

@@ -211,7 +211,7 @@ export default function ScheduleCallModal({ isOpen, onClose }: ScheduleCallModal
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 overflow-y-auto selection:bg-[#8f6530] selection:text-white">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 overflow-y-auto selection:bg-[#8a6531] selection:text-white">
           {/* Glassmorphic Dark Overlay */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -227,28 +227,28 @@ export default function ScheduleCallModal({ isOpen, onClose }: ScheduleCallModal
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.94, y: 25 }}
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="relative w-full max-w-3xl bg-[#121212] text-[#f4efe6] rounded-sm shadow-2xl border border-[#2a2723] overflow-hidden z-10 my-auto flex flex-col max-h-[92vh]"
+            className="relative w-full max-w-3xl bg-[#1c211e] text-[#ece8e0] rounded-sm shadow-2xl border border-[#2a2723] overflow-hidden z-10 my-auto flex flex-col max-h-[92vh]"
           >
             {/* Header with Metallic Gold Border */}
-            <div className="bg-[#181715] p-5 sm:p-6 flex justify-between items-center border-b border-[#2e2a24] shrink-0 relative overflow-hidden">
+            <div className="bg-[#1c211e] p-5 sm:p-6 flex justify-between items-center border-b border-[#2c2a26] shrink-0 relative overflow-hidden">
               {/* Subtle background glow */}
-              <div className="absolute top-0 right-0 w-64 h-64 bg-[#8f6530]/10 rounded-full blur-3xl pointer-events-none" />
+              <div className="absolute top-0 right-0 w-64 h-64 bg-[#8a6531]/10 rounded-full blur-3xl pointer-events-none" />
 
               <div className="flex items-center gap-3.5 relative z-10">
-                <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[#8f6530] to-[#5c3e1c] flex items-center justify-center text-white shadow-lg border border-[#b89768]/30">
+                <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[#8a6531] to-[#5c3e1c] flex items-center justify-center text-white shadow-lg border border-[#c8a165]/30">
                   <PhoneCall className="w-5 h-5" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-sans text-[10px] uppercase tracking-[0.25em] text-[#b89768] font-bold">
-                      SAID ATELIER VIP CONSULTATION
+                    <span className="s-label ">
+                      SAID atelier vip consultation
                     </span>
-                    <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-mono uppercase bg-[#8f6530]/20 text-[#d4af37] border border-[#8f6530]/40">
+                    <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-mono uppercase bg-[#8a6531]/20 text-[#c8a165] border border-[#8a6531]/40">
                       LIVE AVAILABILITY
                     </span>
                   </div>
-                  <h2 className="font-serif text-2xl sm:text-3xl font-normal text-white tracking-wide">
-                    Schedule Direct Call <i className="font-serif italic text-[#b89768]">Consultation</i>
+                  <h2 className="font-serif font-normal text-white text-[clamp(2.2rem,4.4vw,4.2rem)] leading-[1.02] tracking-[-0.03em]">
+                    Schedule Direct Call <i className="font-serif italic">Consultation</i>
                   </h2>
                 </div>
               </div>
@@ -264,10 +264,10 @@ export default function ScheduleCallModal({ isOpen, onClose }: ScheduleCallModal
 
             {/* Step Progress Bar */}
             {!submitted && (
-              <div className="w-full bg-[#181715] border-b border-[#2e2a24] px-6 py-3 flex items-center justify-between text-xs font-sans">
+              <div className="w-full bg-[#1c211e] border-b border-[#2c2a26] px-6 py-3 flex items-center justify-between text-xs font-sans">
                 <div className="flex items-center gap-3">
                   <span className={`flex items-center justify-center w-6 h-6 rounded-full text-xs font-mono font-bold ${
-                    step === 1 ? 'bg-[#8f6530] text-white' : 'bg-[#2a2723] text-[#b89768]'
+                    step === 1 ? 'bg-[#8a6531] text-white' : 'bg-[#2a2723] text-[#c8a165]'
                   }`}>
                     01
                   </span>
@@ -278,7 +278,7 @@ export default function ScheduleCallModal({ isOpen, onClose }: ScheduleCallModal
 
                 <div className="h-[1px] flex-1 mx-4 bg-[#2a2723] relative">
                   <motion.div
-                    className="absolute inset-y-0 left-0 bg-[#8f6530]"
+                    className="absolute inset-y-0 left-0 bg-[#8a6531]"
                     animate={{ width: step === 1 ? '50%' : '100%' }}
                     transition={{ duration: 0.3 }}
                   />
@@ -286,7 +286,7 @@ export default function ScheduleCallModal({ isOpen, onClose }: ScheduleCallModal
 
                 <div className="flex items-center gap-3">
                   <span className={`flex items-center justify-center w-6 h-6 rounded-full text-xs font-mono font-bold ${
-                    step === 2 ? 'bg-[#8f6530] text-white' : 'bg-[#2a2723] text-[#c7c1b5]'
+                    step === 2 ? 'bg-[#8a6531] text-white' : 'bg-[#2a2723] text-[#c7c1b5]'
                   }`}>
                     02
                   </span>
@@ -305,45 +305,45 @@ export default function ScheduleCallModal({ isOpen, onClose }: ScheduleCallModal
                   animate={{ opacity: 1, scale: 1 }}
                   className="py-6 text-center space-y-6"
                 >
-                  <div className="w-20 h-20 rounded-full bg-gradient-to-br from-[#8f6530]/20 to-[#8f6530]/5 border-2 border-[#8f6530] text-[#b89768] flex items-center justify-center mx-auto shadow-2xl">
-                    <CheckCircle2 className="w-12 h-12 text-[#b89768]" />
+                  <div className="w-20 h-20 rounded-full bg-gradient-to-br from-[#8a6531]/20 to-[#8a6531]/5 border-2 border-[#8a6531] text-[#c8a165] flex items-center justify-center mx-auto shadow-2xl">
+                    <CheckCircle2 className="w-12 h-12 text-[#c8a165]" />
                   </div>
 
                   <div className="space-y-3">
-                    <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#b89768]">
+                    <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#c8a165]">
                       CONFIRMATION #SAID-{Math.floor(1000 + Math.random() * 9000)}
                     </span>
                     <h3 className="font-serif text-3xl sm:text-4xl font-normal text-white">
-                      Consultation <i className="font-serif italic text-[#b89768]">Scheduled!</i>
+                      Consultation <i className="font-serif italic">Scheduled!</i>
                     </h3>
                     <p className="text-sm text-[#b5af9f] max-w-lg mx-auto leading-relaxed">
-                      Thank you, <strong className="text-white">{clientName}</strong>. Our senior architectural designer has received your booking and will call you directly at <strong className="text-[#b89768] font-mono">{clientPhone}</strong>.
+                      Thank you, <strong className="text-white">{clientName}</strong>. Our senior architectural designer has received your booking and will call you directly at <strong className="text-[#c8a165] font-mono">{clientPhone}</strong>.
                     </p>
                   </div>
 
-                  <div className="bg-[#181715] border border-[#2e2a24] p-6 max-w-lg mx-auto rounded-sm space-y-3 text-left">
-                    <div className="flex items-center justify-between border-b border-[#2e2a24] pb-2.5 text-xs">
+                  <div className="bg-[#1c211e] border border-[#2c2a26] p-6 max-w-lg mx-auto rounded-sm space-y-3 text-left">
+                    <div className="flex items-center justify-between border-b border-[#2c2a26] pb-2.5 text-xs">
                       <span className="text-[#888] font-sans uppercase tracking-widest">Scheduled Date</span>
                       <span className="font-mono font-bold text-white text-sm">{selectedDate}</span>
                     </div>
-                    <div className="flex items-center justify-between border-b border-[#2e2a24] pb-2.5 text-xs">
+                    <div className="flex items-center justify-between border-b border-[#2c2a26] pb-2.5 text-xs">
                       <span className="text-[#888] font-sans uppercase tracking-widest">Time Window</span>
-                      <span className="font-mono font-bold text-[#b89768] text-sm">{selectedTime}</span>
+                      <span className="font-mono font-bold text-[#c8a165] text-sm">{selectedTime}</span>
                     </div>
-                    <div className="flex items-center justify-between border-b border-[#2e2a24] pb-2.5 text-xs">
+                    <div className="flex items-center justify-between border-b border-[#2c2a26] pb-2.5 text-xs">
                       <span className="text-[#888] font-sans uppercase tracking-widest">Selected Service</span>
                       <span className="font-sans font-medium text-white">{service}</span>
                     </div>
                     <div className="flex items-center justify-between text-xs pt-1">
                       <span className="text-[#888] font-sans uppercase tracking-widest">Estimated Budget</span>
-                      <span className="font-mono text-[#b89768] font-semibold">{budget}</span>
+                      <span className="font-mono text-[#c8a165] font-semibold">{budget}</span>
                     </div>
                   </div>
 
                   <div className="pt-4">
                     <button
                       onClick={handleReset}
-                      className="bg-[#8f6530] text-white py-4 px-10 font-sans text-xs uppercase tracking-[0.2em] font-bold hover:bg-[#b89768] transition-all rounded-xs shadow-xl inline-flex items-center gap-2"
+                      className="s-btn s-btn-dark"
                     >
                       Done &amp; Close <ArrowRight className="w-4 h-4" />
                     </button>
@@ -368,8 +368,8 @@ export default function ScheduleCallModal({ isOpen, onClose }: ScheduleCallModal
                       {/* Date Selector Chips & Calendar */}
                       <div>
                         <div className="flex justify-between items-center mb-3">
-                          <label className="font-sans text-xs uppercase tracking-widest font-bold text-[#b89768] flex items-center gap-2">
-                            <CalendarIcon className="w-4 h-4 text-[#8f6530]" /> 1. Select Preferred Date *
+                          <label className="font-sans text-xs uppercase tracking-widest font-bold text-[#c8a165] flex items-center gap-2">
+                            <CalendarIcon className="w-4 h-4 text-[#8a6531]" /> 1. Select Preferred Date *
                           </label>
                           <span className="text-[11px] font-mono text-[#888]">Studio Hours: 10 AM – 7 PM</span>
                         </div>
@@ -388,8 +388,8 @@ export default function ScheduleCallModal({ isOpen, onClose }: ScheduleCallModal
                               onClick={() => setSelectedDate(item.date)}
                               className={`py-2.5 px-3 rounded-xs border text-xs font-sans transition-all text-center ${
                                 selectedDate === item.date
-                                  ? 'bg-[#8f6530] text-white border-[#b89768] font-bold shadow-md'
-                                  : 'bg-[#181715] text-[#b5af9f] border-[#2e2a24] hover:border-[#8f6530]'
+                                  ? 'bg-[#8a6531] text-white border-[#c8a165] font-bold shadow-md'
+                                  : 'bg-[#1c211e] text-[#b5af9f] border-[#2c2a26] hover:border-[#8a6531]'
                               }`}
                             >
                               <div className="font-medium">{item.label}</div>
@@ -404,19 +404,19 @@ export default function ScheduleCallModal({ isOpen, onClose }: ScheduleCallModal
                           min={getFormattedDate(0)}
                           value={selectedDate}
                           onChange={(e) => setSelectedDate(e.target.value)}
-                          className="w-full bg-[#181715] border border-[#2e2a24] p-3.5 text-sm text-white font-mono rounded-xs focus:border-[#8f6530] focus:outline-none"
+                          className="w-full bg-[#1c211e] border border-[#2c2a26] p-3.5 text-sm text-white font-mono rounded-xs focus:border-[#8a6531] focus:outline-none"
                           required
                         />
                       </div>
 
                       {/* Time Slot Groups */}
                       <div>
-                        <label className="font-sans text-xs uppercase tracking-widest font-bold text-[#b89768] block mb-3 flex items-center gap-2">
-                          <Clock className="w-4 h-4 text-[#8f6530]" /> 2. Preferred Call Window *
+                        <label className="font-sans text-xs uppercase tracking-widest font-bold text-[#c8a165] block mb-3 flex items-center gap-2">
+                          <Clock className="w-4 h-4 text-[#8a6531]" /> 2. Preferred Call Window *
                         </label>
                         <div className="space-y-3">
                           {timeSlotGroups.map((group) => (
-                            <div key={group.label} className="bg-[#181715] p-3 border border-[#2e2a24] rounded-xs">
+                            <div key={group.label} className="bg-[#1c211e] p-3 border border-[#2c2a26] rounded-xs">
                               <span className="font-mono text-[10px] text-[#888] uppercase tracking-wider block mb-2 font-bold">
                                 {group.label}
                               </span>
@@ -428,11 +428,11 @@ export default function ScheduleCallModal({ isOpen, onClose }: ScheduleCallModal
                                     onClick={() => setSelectedTime(slot)}
                                     className={`py-2.5 px-3 text-xs font-mono font-bold rounded-xs border transition-all text-center flex items-center justify-center gap-2 ${
                                       selectedTime === slot
-                                        ? 'bg-[#8f6530] text-white border-[#b89768] shadow-lg scale-[1.02]'
-                                        : 'bg-[#121212] text-[#b5af9f] border-[#2e2a24] hover:border-[#8f6530]'
+                                        ? 'bg-[#8a6531] text-white border-[#c8a165] shadow-lg scale-[1.02]'
+                                        : 'bg-[#1c211e] text-[#b5af9f] border-[#2c2a26] hover:border-[#8a6531]'
                                     }`}
                                   >
-                                    <Clock className="w-3 h-3 text-[#b89768]" />
+                                    <Clock className="w-3 h-3 text-[#c8a165]" />
                                     <span>{slot}</span>
                                   </button>
                                 ))}
@@ -444,7 +444,7 @@ export default function ScheduleCallModal({ isOpen, onClose }: ScheduleCallModal
 
                       {/* Interactive Service Cards */}
                       <div>
-                        <label className="font-sans text-xs uppercase tracking-widest font-bold text-[#b89768] block mb-3">
+                        <label className="font-sans text-xs uppercase tracking-widest font-bold text-[#c8a165] block mb-3">
                           3. Service Interest *
                         </label>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -458,11 +458,11 @@ export default function ScheduleCallModal({ isOpen, onClose }: ScheduleCallModal
                                 onClick={() => setService(item.id)}
                                 className={`p-3.5 text-left border rounded-xs transition-all flex items-start gap-3 ${
                                   isSelected
-                                    ? 'bg-[#8f6530]/20 border-[#8f6530] text-white shadow-md'
-                                    : 'bg-[#181715] border-[#2e2a24] text-[#b5af9f] hover:border-[#555]'
+                                    ? 'bg-[#8a6531]/20 border-[#8a6531] text-white shadow-md'
+                                    : 'bg-[#1c211e] border-[#2c2a26] text-[#b5af9f] hover:border-[#555]'
                                 }`}
                               >
-                                <div className={`p-2 rounded-xs shrink-0 ${isSelected ? 'bg-[#8f6530] text-white' : 'bg-[#25221d] text-[#8f6530]'}`}>
+                                <div className={`p-2 rounded-xs shrink-0 ${isSelected ? 'bg-[#8a6531] text-white' : 'bg-[#25221d] text-[#8a6531]'}`}>
                                   <IconComponent className="w-4 h-4" />
                                 </div>
                                 <div className="space-y-0.5">
@@ -477,7 +477,7 @@ export default function ScheduleCallModal({ isOpen, onClose }: ScheduleCallModal
 
                       {/* Estimated Budget Selector */}
                       <div>
-                        <label className="font-sans text-xs uppercase tracking-widest font-bold text-[#b89768] block mb-2">
+                        <label className="font-sans text-xs uppercase tracking-widest font-bold text-[#c8a165] block mb-2">
                           4. Project Scope
                         </label>
                         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -488,8 +488,8 @@ export default function ScheduleCallModal({ isOpen, onClose }: ScheduleCallModal
                               onClick={() => setBudget(b.label)}
                               className={`p-2.5 text-center border rounded-xs transition-all ${
                                 budget === b.label
-                                  ? 'bg-[#8f6530] text-white border-[#b89768] font-bold shadow-md'
-                                  : 'bg-[#181715] text-[#b5af9f] border-[#2e2a24] hover:border-[#8f6530]'
+                                  ? 'bg-[#8a6531] text-white border-[#c8a165] font-bold shadow-md'
+                                  : 'bg-[#1c211e] text-[#b5af9f] border-[#2c2a26] hover:border-[#8a6531]'
                               }`}
                             >
                               <div className="font-sans text-xs font-semibold">{b.label}</div>
@@ -500,11 +500,11 @@ export default function ScheduleCallModal({ isOpen, onClose }: ScheduleCallModal
                       </div>
 
                       {/* Action Button to Step 2 */}
-                      <div className="pt-4 border-t border-[#2e2a24]">
+                      <div className="pt-4 border-t border-[#2c2a26]">
                         <button
                           type="button"
                           onClick={() => setStep(2)}
-                          className="w-full bg-[#8f6530] text-white py-4 font-sans text-xs uppercase tracking-[0.2em] font-bold hover:bg-[#b89768] transition-all rounded-xs shadow-xl flex items-center justify-center gap-2"
+                          className="s-btn s-btn-dark w-full justify-center"
                         >
                           Continue To Contact Information <ArrowRight className="w-4 h-4" />
                         </button>
@@ -519,7 +519,7 @@ export default function ScheduleCallModal({ isOpen, onClose }: ScheduleCallModal
                       className="space-y-5"
                     >
                       {/* Selection Summary Pill */}
-                      <div className="bg-[#181715] p-4 border border-[#8f6530]/40 rounded-xs flex items-center justify-between text-xs font-mono text-[#b89768]">
+                      <div className="bg-[#1c211e] p-4 border border-[#8a6531]/40 rounded-xs flex items-center justify-between text-xs font-mono text-[#c8a165]">
                         <div className="space-y-0.5">
                           <div className="text-white font-bold">{selectedDate} @ {selectedTime}</div>
                           <div className="text-[11px] text-[#888] font-sans">{service} ({budget})</div>
@@ -527,7 +527,7 @@ export default function ScheduleCallModal({ isOpen, onClose }: ScheduleCallModal
                         <button
                           type="button"
                           onClick={() => setStep(1)}
-                          className="px-3 py-1.5 bg-[#25221d] hover:bg-[#8f6530] hover:text-white text-[#b89768] rounded-xs border border-[#333] transition-colors text-[11px] font-sans font-bold flex items-center gap-1"
+                          className="px-3 py-1.5 bg-[#25221d] hover:bg-[#8a6531] hover:text-white text-[#c8a165] rounded-xs border border-[#333] transition-colors text-[11px] font-sans font-bold flex items-center gap-1"
                         >
                           <ChevronLeft className="w-3 h-3" /> Change Slot
                         </button>
@@ -535,7 +535,7 @@ export default function ScheduleCallModal({ isOpen, onClose }: ScheduleCallModal
 
                       <div>
                         <label className="font-sans text-xs uppercase tracking-widest font-bold text-white block mb-1.5 flex items-center gap-2">
-                          <User className="w-3.5 h-3.5 text-[#8f6530]" /> Your Full Name *
+                          <User className="w-3.5 h-3.5 text-[#8a6531]" /> Your Full Name *
                         </label>
                         <input
                           type="text"
@@ -543,14 +543,14 @@ export default function ScheduleCallModal({ isOpen, onClose }: ScheduleCallModal
                           placeholder="e.g. Satwika Reddy"
                           value={clientName}
                           onChange={(e) => setClientName(e.target.value)}
-                          className="w-full bg-[#181715] border border-[#2e2a24] p-3.5 text-sm text-white rounded-xs focus:border-[#8f6530] focus:outline-none placeholder:text-[#555]"
+                          className="w-full bg-[#1c211e] border border-[#2c2a26] p-3.5 text-sm text-white rounded-xs focus:border-[#8a6531] focus:outline-none placeholder:text-[#555]"
                         />
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                           <label className="font-sans text-xs uppercase tracking-widest font-bold text-white block mb-1.5 flex items-center gap-2">
-                            <Phone className="w-3.5 h-3.5 text-[#8f6530]" /> Phone Number *
+                            <Phone className="w-3.5 h-3.5 text-[#8a6531]" /> Phone Number *
                           </label>
                           <input
                             type="tel"
@@ -558,34 +558,34 @@ export default function ScheduleCallModal({ isOpen, onClose }: ScheduleCallModal
                             placeholder="+91 XXXXX XXXXX"
                             value={clientPhone}
                             onChange={(e) => setClientPhone(e.target.value)}
-                            className="w-full bg-[#181715] border border-[#2e2a24] p-3.5 text-sm text-white font-mono rounded-xs focus:border-[#8f6530] focus:outline-none placeholder:text-[#555]"
+                            className="w-full bg-[#1c211e] border border-[#2c2a26] p-3.5 text-sm text-white font-mono rounded-xs focus:border-[#8a6531] focus:outline-none placeholder:text-[#555]"
                           />
                         </div>
 
                         <div>
                           <label className="font-sans text-xs uppercase tracking-widest font-bold text-white block mb-1.5 flex items-center gap-2">
-                            <Mail className="w-3.5 h-3.5 text-[#8f6530]" /> Email Address
+                            <Mail className="w-3.5 h-3.5 text-[#8a6531]" /> Email Address
                           </label>
                           <input
                             type="email"
                             placeholder="name@example.com"
                             value={clientEmail}
                             onChange={(e) => setClientEmail(e.target.value)}
-                            className="w-full bg-[#181715] border border-[#2e2a24] p-3.5 text-sm text-white font-mono rounded-xs focus:border-[#8f6530] focus:outline-none placeholder:text-[#555]"
+                            className="w-full bg-[#1c211e] border border-[#2c2a26] p-3.5 text-sm text-white font-mono rounded-xs focus:border-[#8a6531] focus:outline-none placeholder:text-[#555]"
                           />
                         </div>
                       </div>
 
                       <div>
                         <label className="font-sans text-xs uppercase tracking-widest font-bold text-white block mb-1.5 flex items-center gap-2">
-                          <MapPin className="w-3.5 h-3.5 text-[#8f6530]" /> Project Location / City
+                          <MapPin className="w-3.5 h-3.5 text-[#8a6531]" /> Project Location / City
                         </label>
                         <input
                           type="text"
                           placeholder="e.g. Jubilee Hills, Hyderabad or Vizag"
                           value={location}
                           onChange={(e) => setLocation(e.target.value)}
-                          className="w-full bg-[#181715] border border-[#2e2a24] p-3.5 text-sm text-white rounded-xs focus:border-[#8f6530] focus:outline-none placeholder:text-[#555]"
+                          className="w-full bg-[#1c211e] border border-[#2c2a26] p-3.5 text-sm text-white rounded-xs focus:border-[#8a6531] focus:outline-none placeholder:text-[#555]"
                         />
                       </div>
 
@@ -598,22 +598,22 @@ export default function ScheduleCallModal({ isOpen, onClose }: ScheduleCallModal
                           placeholder="Plot size, 3D visualization needs, structural plans, timeline..."
                           value={notes}
                           onChange={(e) => setNotes(e.target.value)}
-                          className="w-full bg-[#181715] border border-[#2e2a24] p-3.5 text-sm text-white rounded-xs focus:border-[#8f6530] focus:outline-none placeholder:text-[#555]"
+                          className="w-full bg-[#1c211e] border border-[#2c2a26] p-3.5 text-sm text-white rounded-xs focus:border-[#8a6531] focus:outline-none placeholder:text-[#555]"
                         />
                       </div>
 
-                      <div className="pt-4 border-t border-[#2e2a24] flex items-center gap-3">
+                      <div className="pt-4 border-t border-[#2c2a26] flex items-center gap-3">
                         <button
                           type="button"
                           onClick={() => setStep(1)}
-                          className="w-1/3 bg-[#181715] border border-[#2e2a24] text-[#b5af9f] py-4 font-sans text-xs uppercase tracking-widest font-bold hover:bg-[#25221d] hover:text-white transition-colors rounded-xs"
+                          className="s-btn s-btn-dark"
                         >
                           Back
                         </button>
                         <button
                           type="submit"
                           disabled={loading}
-                          className="w-2/3 bg-[#8f6530] text-white py-4 font-sans text-xs uppercase tracking-[0.2em] font-bold hover:bg-[#b89768] transition-all rounded-xs shadow-xl flex items-center justify-center gap-2"
+                          className="s-btn s-btn-dark justify-center"
                         >
                           {loading ? 'Securing Booking...' : 'Confirm Call Booking'}
                           <ArrowRight className="w-4 h-4" />
@@ -622,7 +622,7 @@ export default function ScheduleCallModal({ isOpen, onClose }: ScheduleCallModal
 
                       <div className="text-center pt-2">
                         <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-[#777]">
-                          <ShieldCheck className="w-3.5 h-3.5 text-[#8f6530]" /> Direct notification will be dispatched to SAID Studio team
+                          <ShieldCheck className="w-3.5 h-3.5 text-[#8a6531]" /> Direct notification will be dispatched to SAID Studio team
                         </span>
                       </div>
                     </motion.div>
