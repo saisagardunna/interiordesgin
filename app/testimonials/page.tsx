@@ -15,8 +15,10 @@ import {
   Send,
   MessageSquare,
 } from 'lucide-react'
+import { PageHero } from '@/components/Motion'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import ImageBreak from '@/components/ImageBreak'
 import { RevealSection, StaggerContainer, StaggerItem } from '@/components/ScrollAnimation'
 import { ReviewItem } from '@/lib/adminStore'
 
@@ -65,7 +67,7 @@ const happyPatronsData = [
     id: 'patron-5',
     name: 'Mukunda Nilayam Residence',
     role: 'Architectural Residence',
-    project: 'Mukunda Nilayam 3D Suite',
+    project: 'Mukunda Nilayam',
     location: 'Hyderabad',
     quote: 'Photorealistic 3D visualization allowed us to experience daylight orientation and timber finishes before site execution.',
     image: '/images/mukunda-nilayam/mukunda-1.jpg',
@@ -270,92 +272,96 @@ export default function TestimonialsPage() {
     }
   }
 
+  const avgRating = reviewsList.length > 0
+    ? (reviewsList.reduce((sum, item) => sum + (Number(item.rating) || 5), 0) / reviewsList.length).toFixed(1)
+    : '5.0'
+
   return (
-    <main className="testimonials-page min-h-screen w-full bg-[#faf8f5] text-[#171717] selection:bg-[#b89768] selection:text-white flex flex-col justify-between overflow-x-hidden">
+    <main className="testimonials-page min-h-screen w-full bg-[#f3f0ea] text-[#1c211e] selection:bg-[#1c211e] selection:text-[#f3f0ea] flex flex-col justify-between overflow-x-hidden">
       <Navbar />
 
-      <div className="pt-16">
-        {/* Testimonials Hero */}
-        <section className="relative py-20 lg:py-24 px-6 md:px-16 border-b border-[#e8e4dc] bg-[#faf8f5]">
-          <div className="max-w-[1440px] mx-auto">
-            <RevealSection className="flex flex-col md:flex-row md:items-end justify-between gap-8">
-              <div className="space-y-4 max-w-3xl">
-                <span className="font-sans text-xs uppercase tracking-[0.2em] font-bold text-[#8f6530] block">
-                  CLIENT VOICES &amp; REVIEWS
-                </span>
-
-                <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-[#171717] tracking-tight leading-[1.1]">
-                  What Our Clients <br />
-                  <i className="font-serif italic text-[#8f6530]">Say About Us.</i>
-                </h1>
-
-                <p className="text-base sm:text-lg text-[#4e4a43] leading-relaxed font-light">
-                  Read authentic testimonials from villa owners, corporate leaders, and homeowners who entrusted SAID Studio with shaping their living and working spaces across Hyderabad and South India.
-                </p>
-              </div>
-
-              {/* Submit A Review Button Positioned on the Right Side */}
-              <div className="shrink-0 pt-2 md:pt-0">
-                <button
-                  onClick={() => setModalOpen(true)}
-                  className="px-6 py-3.5 bg-[#8f6530] hover:bg-[#724f24] text-white rounded-xs text-xs font-sans uppercase tracking-widest font-bold inline-flex items-center gap-2.5 transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 cursor-pointer"
-                >
-                  <Plus className="w-4 h-4" /> Submit A Review
-                </button>
-              </div>
-            </RevealSection>
-          </div>
-        </section>
+      <div>
+        <PageHero
+          label="Client voices & reviews"
+          lines={['What our clients', 'say about us.']}
+          image="/images/courtyard-residence.png"
+          intro="Read authentic testimonials from villa owners, corporate leaders, and homeowners who entrusted SAID Studio with shaping their living and working spaces across Hyderabad and South India."
+        >
+          <button onClick={() => setModalOpen(true)} className="s-btn s-btn-dark">
+            <Plus className="w-4 h-4" /> Submit a review
+          </button>
+        </PageHero>
 
         {/* Highlight Stats */}
-        <section className="py-14 bg-white border-b border-[#e8e4dc] px-6 md:px-16">
+        <section className="py-14 bg-[var(--chalk-raised)] border-b border-[#e2ddd3] px-6 md:px-16">
           <div className="max-w-[1440px] mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             <div className="space-y-1">
-              <span className="font-serif text-3xl sm:text-4xl font-normal text-[#171717]">100%</span>
-              <span className="font-sans text-xs text-[#8f6530] uppercase tracking-widest block font-bold">Client Satisfaction</span>
+              <span className="font-serif text-3xl sm:text-4xl font-normal text-[#1c211e]">100%</span>
+              <span className="font-sans text-xs text-[#8a6531] uppercase tracking-widest block font-bold">Client Satisfaction</span>
             </div>
             <div className="space-y-1">
-              <span className="font-serif text-3xl sm:text-4xl font-normal text-[#171717]">15+</span>
-              <span className="font-sans text-xs text-[#8f6530] uppercase tracking-widest block font-bold">Years of Trust</span>
+              <span className="font-serif text-3xl sm:text-4xl font-normal text-[#1c211e]">15+</span>
+              <span className="font-sans text-xs text-[#8a6531] uppercase tracking-widest block font-bold">Years of Trust</span>
             </div>
             <div className="space-y-1">
-              <span className="font-serif text-3xl sm:text-4xl font-normal text-[#171717]">100+</span>
-              <span className="font-sans text-xs text-[#8f6530] uppercase tracking-widest block font-bold">Homes Delivered</span>
+              <span className="font-serif text-3xl sm:text-4xl font-normal text-[#1c211e]">100+</span>
+              <span className="font-sans text-xs text-[#8a6531] uppercase tracking-widest block font-bold">Homes Delivered</span>
             </div>
             <div className="space-y-1">
-              <span className="font-serif text-3xl sm:text-4xl font-normal text-[#171717]">5.0 ★</span>
-              <span className="font-sans text-xs text-[#8f6530] uppercase tracking-widest block font-bold">Average Rating</span>
+              <div className="flex items-center justify-center gap-1.5">
+                <span className="font-serif text-3xl sm:text-4xl font-normal text-[#1c211e]">{avgRating}</span>
+                <div className="flex items-center text-[#8a6531]">
+                  {[1, 2, 3, 4, 5].map((s) => {
+                    const numRating = Number(avgRating)
+                    const isFilled = s <= Math.floor(numRating)
+                    const isHalf = !isFilled && s <= Math.ceil(numRating)
+                    return (
+                      <Star
+                        key={s}
+                        className={`w-4 h-4 sm:w-5 sm:h-5 ${
+                          isFilled
+                            ? 'fill-[#8a6531] text-[#8a6531]'
+                            : isHalf
+                            ? 'fill-[#8a6531]/50 text-[#8a6531]'
+                            : 'text-neutral-300'
+                        }`}
+                      />
+                    )
+                  })}
+                </div>
+              </div>
+              <span className="font-sans text-xs text-[#8a6531] uppercase tracking-widest block font-bold">Average Rating ({reviewsList.length} Reviews)</span>
             </div>
           </div>
         </section>
 
         {/* OUR HAPPY PATRONS - HORIZONTAL AUTO-MOVING CAROUSEL */}
-        <section className="py-20 bg-[#faf8f5] border-b border-[#e8e4dc] overflow-hidden">
+        <section className="py-20 bg-[#f3f0ea] border-b border-[#e2ddd3] overflow-hidden">
           <div className="max-w-[1440px] mx-auto px-6 md:px-16 mb-10">
             <RevealSection className="flex flex-col md:flex-row md:items-end justify-between gap-6">
               <div>
-                <span className="font-sans text-xs text-[#8f6530] uppercase tracking-[0.25em] font-bold block mb-2">
-                  OUR HAPPY PATRONS
+                <span className="s-label block mb-2">
+                  Our happy patrons
                 </span>
-                <h2 className="font-serif text-2xl sm:text-4xl font-normal text-[#171717]">
-                  We Treat Every Client <i className="font-serif italic text-[#8f6530]">Like Family.</i>
+                <h2 className="font-serif font-normal text-[#1c211e] text-[clamp(2.2rem,4.4vw,4.2rem)] leading-[1.02] tracking-[-0.03em]">
+                  We Treat Every Client <i className="font-serif italic">Like Family.</i>
                 </h2>
               </div>
             </RevealSection>
           </div>
 
           <div className="relative overflow-hidden py-4 select-none group">
-            <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-[#faf8f5] to-transparent z-10 pointer-events-none" />
-            <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-[#faf8f5] to-transparent z-10 pointer-events-none" />
+            <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-[#f3f0ea] to-transparent z-10 pointer-events-none" />
+            <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-[#f3f0ea] to-transparent z-10 pointer-events-none" />
 
             <div className="animate-marquee flex items-center gap-8 group-hover:[animation-play-state:paused]" style={{ animationDuration: '45s' }}>
               {[...happyPatronsData, ...happyPatronsData].map((patron, idx) => (
                 <Link
                   key={`${patron.id}-${idx}`}
                   href={patron.link}
-                  className="w-[260px] sm:w-[360px] bg-white border border-[#e8e4dc] hover:border-[#8f6530] rounded-xs p-4 sm:p-5 shrink-0 flex flex-col justify-between transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 group/patron relative overflow-hidden cursor-pointer"
+                  className="w-[260px] sm:w-[360px] bg-white border border-[#e2ddd3] hover:border-[#8a6531] rounded-xs p-4 sm:p-5 shrink-0 flex flex-col justify-between transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 group/patron relative overflow-hidden cursor-pointer"
                 >
-                  <div className="relative w-full aspect-[16/10] overflow-hidden rounded-xs border border-[#e8e4dc] mb-4">
+                  <div className="relative w-full aspect-[16/10] overflow-hidden rounded-xs border border-[#e2ddd3] mb-4">
                     <Image
                       src={patron.image}
                       alt={patron.name}
@@ -363,21 +369,21 @@ export default function TestimonialsPage() {
                       sizes="360px"
                       className="object-cover transition-transform duration-700 group-hover/patron:scale-105"
                     />
-                    <div className="absolute top-3 left-3 bg-[#121212]/90 backdrop-blur-md text-white text-[9px] font-mono px-2.5 py-1 rounded-xs uppercase tracking-wider font-bold">
+                    <div className="absolute top-3 left-3 bg-[#1c211e]/85 backdrop-blur-md text-white text-[11px] px-3 py-1 rounded-full font-medium">
                       {patron.role}
                     </div>
                   </div>
 
                   <div className="space-y-3">
-                    <blockquote className="font-serif text-base sm:text-lg font-normal text-[#171717] group-hover/patron:text-[#8f6530] transition-colors leading-snug">
+                    <blockquote className="font-serif text-base sm:text-lg font-normal text-[#1c211e] group-hover/patron:text-[#8a6531] transition-colors leading-snug">
                       &ldquo;{patron.quote}&rdquo;
                     </blockquote>
-                    <div className="pt-3 border-t border-[#e8e4dc] flex items-center justify-between">
+                    <div className="pt-3 border-t border-[#e2ddd3] flex items-center justify-between">
                       <div>
-                        <h3 className="font-serif text-base font-medium text-[#171717]">{patron.name}</h3>
-                        <p className="font-sans text-[11px] text-[#8f6530] font-semibold mt-0.5">{patron.location}</p>
+                        <h3 className="font-serif text-base font-medium text-[#1c211e]">{patron.name}</h3>
+                        <p className="font-sans text-[11px] text-[#8a6531] font-semibold mt-0.5">{patron.location}</p>
                       </div>
-                      <ArrowUpRight className="w-4 h-4 text-[#8f6530] group-hover/patron:translate-x-0.5 group-hover/patron:-translate-y-0.5 transition-transform shrink-0" />
+                      <ArrowUpRight className="w-4 h-4 text-[#8a6531] group-hover/patron:translate-x-0.5 group-hover/patron:-translate-y-0.5 transition-transform shrink-0" />
                     </div>
                   </div>
                 </Link>
@@ -389,41 +395,47 @@ export default function TestimonialsPage() {
         {/* Testimonials List */}
         <section className="py-20 px-6 md:px-16 max-w-[1440px] mx-auto w-full">
           {loading ? (
-            <div className="text-center py-16 font-sans text-sm text-[#8f6530] animate-pulse">
+            <div className="text-center py-16 font-sans text-sm text-[#8a6531] animate-pulse">
               Loading verified testimonials...
             </div>
           ) : (
             <StaggerContainer className="grid grid-cols-1 lg:grid-cols-2 gap-10" staggerDelay={0.1}>
               {reviewsList.map((item) => (
                 <StaggerItem key={item.id}>
-                  <div className="bg-white border border-[#e8e4dc] hover:border-[#8f6530] transition-all duration-300 hover:shadow-xl rounded-xs p-8 sm:p-10 flex flex-col justify-between h-full group">
+                  <div className="bg-white border border-[#e2ddd3] hover:border-[#8a6531] transition-all duration-300 hover:shadow-xl rounded-xs p-8 sm:p-10 flex flex-col justify-between h-full group">
                     <div className="space-y-6">
                       <div className="flex items-center justify-between mb-2">
-                        <div className="flex items-center gap-1.5 text-[#b89768]">
+                        <div className="flex items-center gap-1.5 text-[#c8a165]">
                           {[...Array(item.rating || 5)].map((_, i) => (
-                            <Star key={i} className="w-4 h-4 fill-[#b89768]" />
+                            <Star key={i} className="w-4 h-4 fill-[#c8a165]" />
                           ))}
                         </div>
-                        <Quote className="w-8 h-8 text-[#e8e4dc] group-hover:text-[#8f6530] transition-colors" />
+                        <div className="flex items-center gap-2">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 bg-[#8a6531]/10 text-[#8a6531] text-[11px] font-sans font-semibold rounded-full">
+                            <CheckCircle2 className="w-3 h-3 text-[#8a6531]" /> Verified Client
+                          </span>
+                          <Quote className="w-8 h-8 text-[#e2ddd3] group-hover:text-[#8a6531] transition-colors" />
+                        </div>
                       </div>
 
-                      <blockquote className="font-serif text-lg sm:text-xl md:text-2xl text-[#171717] font-normal leading-relaxed">
+                      <blockquote className="font-serif text-lg sm:text-xl md:text-2xl text-[#1c211e] font-normal leading-relaxed">
                         &ldquo;{item.quote}&rdquo;
                       </blockquote>
                     </div>
 
-                    <div className="pt-6 mt-6 border-t border-[#e8e4dc] flex items-center justify-between">
+                    <div className="pt-6 mt-6 border-t border-[#e2ddd3] flex items-center justify-between relative">
                       <div>
-                        <h3 className="font-serif text-xl sm:text-2xl font-normal text-[#171717]">{item.author}</h3>
-                        <p className="font-sans text-xs text-[#8f6530] font-semibold uppercase tracking-wider mt-1">
+                        <h3 className="font-serif text-xl sm:text-2xl font-normal text-[#1c211e]">{item.author}</h3>
+                        <p className="font-sans text-xs text-[#8a6531] font-semibold uppercase tracking-wider mt-1">
                           {item.role} {item.project ? `· ${item.project}` : ''}
                         </p>
                         {item.location && (
-                          <p className="font-sans text-[11px] text-[#666055] flex items-center gap-1 mt-1">
-                            <MapPin className="w-3.5 h-3.5 text-[#8f6530]" /> {item.location}
+                          <p className="font-sans text-[11px] text-[#615c54] flex items-center gap-1 mt-1">
+                            <MapPin className="w-3.5 h-3.5 text-[#8a6531]" /> {item.location}
                           </p>
                         )}
                       </div>
+                      <div className="w-0 group-hover:w-full h-[1.5px] bg-[#8a6531] absolute bottom-0 left-0 transition-all duration-500 ease-out" />
                     </div>
                   </div>
                 </StaggerItem>
@@ -436,7 +448,7 @@ export default function TestimonialsPage() {
         {modalOpen && (
           <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
             <div
-              className="bg-white text-[#171717] border border-[#e8e4dc] rounded-2xl max-w-lg w-full p-8 shadow-2xl relative animate-in fade-in zoom-in duration-200 space-y-6"
+              className="bg-white text-[#1c211e] border border-[#e2ddd3] rounded-2xl max-w-lg w-full p-8 shadow-2xl relative animate-in fade-in zoom-in duration-200 space-y-6"
               onClick={(e) => e.stopPropagation()}
             >
               <button
@@ -448,10 +460,10 @@ export default function TestimonialsPage() {
               </button>
 
               <div className="space-y-1">
-                <span className="font-sans text-xs uppercase tracking-widest text-[#8f6530] font-bold block">
+                <span className="font-sans text-xs uppercase tracking-widest text-[#8a6531] font-bold block">
                   SHARE YOUR FEEDBACK
                 </span>
-                <h3 className="font-serif text-2xl font-normal text-[#171717]">
+                <h3 className="font-serif text-2xl font-normal text-[#1c211e]">
                   Submit Your Testimonial
                 </h3>
               </div>
@@ -471,7 +483,7 @@ export default function TestimonialsPage() {
                       value={form.author}
                       onChange={(e) => setForm({ ...form, author: e.target.value })}
                       placeholder="e.g. K. Satyanarayana"
-                      className="w-full bg-neutral-50 border border-neutral-200 rounded-lg px-4 py-2.5 text-xs text-neutral-900 focus:border-[#8f6530] focus:outline-none"
+                      className="w-full bg-neutral-50 border border-neutral-200 rounded-lg px-4 py-2.5 text-xs text-neutral-900 focus:border-[#8a6531] focus:outline-none"
                     />
                   </div>
 
@@ -483,7 +495,7 @@ export default function TestimonialsPage() {
                         value={form.role}
                         onChange={(e) => setForm({ ...form, role: e.target.value })}
                         placeholder="e.g. Private Villa Owner"
-                        className="w-full bg-neutral-50 border border-neutral-200 rounded-lg px-4 py-2.5 text-xs text-neutral-900 focus:border-[#8f6530] focus:outline-none"
+                        className="w-full bg-neutral-50 border border-neutral-200 rounded-lg px-4 py-2.5 text-xs text-neutral-900 focus:border-[#8a6531] focus:outline-none"
                       />
                     </div>
                     <div>
@@ -493,7 +505,7 @@ export default function TestimonialsPage() {
                         value={form.location}
                         onChange={(e) => setForm({ ...form, location: e.target.value })}
                         placeholder="e.g. Jubilee Hills, Hyderabad"
-                        className="w-full bg-neutral-50 border border-neutral-200 rounded-lg px-4 py-2.5 text-xs text-neutral-900 focus:border-[#8f6530] focus:outline-none"
+                        className="w-full bg-neutral-50 border border-neutral-200 rounded-lg px-4 py-2.5 text-xs text-neutral-900 focus:border-[#8a6531] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -505,7 +517,7 @@ export default function TestimonialsPage() {
                       value={form.project}
                       onChange={(e) => setForm({ ...form, project: e.target.value })}
                       placeholder="e.g. The Courtyard Residence"
-                      className="w-full bg-neutral-50 border border-neutral-200 rounded-lg px-4 py-2.5 text-xs text-neutral-900 focus:border-[#8f6530] focus:outline-none"
+                      className="w-full bg-neutral-50 border border-neutral-200 rounded-lg px-4 py-2.5 text-xs text-neutral-900 focus:border-[#8a6531] focus:outline-none"
                     />
                   </div>
 
@@ -522,7 +534,7 @@ export default function TestimonialsPage() {
                           <Star
                             className={`w-6 h-6 ${
                               star <= form.rating
-                                ? 'fill-[#b89768] text-[#b89768]'
+                                ? 'fill-[#c8a165] text-[#c8a165]'
                                 : 'text-neutral-300'
                             }`}
                           />
@@ -539,14 +551,14 @@ export default function TestimonialsPage() {
                       value={form.quote}
                       onChange={(e) => setForm({ ...form, quote: e.target.value })}
                       placeholder="Share your experience working with SAID Studio..."
-                      className="w-full bg-neutral-50 border border-neutral-200 rounded-lg px-4 py-2.5 text-xs text-neutral-900 focus:border-[#8f6530] focus:outline-none"
+                      className="w-full bg-neutral-50 border border-neutral-200 rounded-lg px-4 py-2.5 text-xs text-neutral-900 focus:border-[#8a6531] focus:outline-none"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full py-3 bg-[#8f6530] hover:bg-[#724f24] text-white rounded-lg font-bold uppercase tracking-widest flex items-center justify-center gap-2 transition-colors disabled:opacity-50 cursor-pointer shadow-md"
+                    className="s-btn s-btn-dark w-full justify-center disabled:opacity-50"
                   >
                     {submitting ? 'Submitting...' : 'Post Testimonial'} <Send className="w-4 h-4" />
                   </button>
@@ -557,23 +569,31 @@ export default function TestimonialsPage() {
         )}
 
         {/* CTA Banner Section */}
-        <section className="py-20 px-6 md:px-16 bg-[#faf8f5] text-[#171717] text-center border-t border-[#e8e4dc]">
+        <section className="py-20 px-6 md:px-16 bg-[#f3f0ea] text-[#1c211e] text-center border-t border-[#e2ddd3]">
           <div className="max-w-3xl mx-auto space-y-6">
-            <span className="font-sans text-xs text-[#8f6530] uppercase tracking-[0.25em] font-bold block">
-              BEGIN YOUR JOURNEY
+            <span className="s-label block">
+              Begin your journey
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#171717]">
-              Experience the SAID difference for <i className="font-serif italic text-[#8f6530]">your own home.</i>
+            <h2 className="font-serif font-normal text-[#1c211e] text-[clamp(2.2rem,4.4vw,4.2rem)] leading-[1.02] tracking-[-0.03em]">
+              Experience the SAID difference for <i className="font-serif italic">your own home.</i>
             </h2>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-3 bg-[#8f6530] text-white py-4 px-8 font-sans text-xs uppercase tracking-widest font-bold hover:bg-[#724f24] transition-colors shadow-lg rounded-xs border border-[#8f6530]"
+              className="s-btn s-btn-dark"
             >
               Start Your Project Consultation <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>
         </section>
       </div>
+
+      <ImageBreak
+        src="/images/slider/slide-2.jpg"
+        alt="Light-filled entrance with a stone wall and potted fig"
+        label="Client homes"
+        title="Homes our clients are *proud* to open."
+        cta={{ label: 'View the projects', href: '/portfolio' }}
+      />
 
       <Footer />
     </main>

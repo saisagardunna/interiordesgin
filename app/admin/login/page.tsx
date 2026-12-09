@@ -2,15 +2,16 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import Image from 'next/image'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { Lock, Mail, ArrowRight, ShieldCheck, KeyRound } from 'lucide-react'
+import { Lock, Mail, ArrowRight, ShieldCheck, Eye, EyeOff, ArrowLeft, Loader2 } from 'lucide-react'
 
 export default function AdminLoginPage() {
   const router = useRouter()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
+  const [capsLock, setCapsLock] = useState(false)
   const [loading, setLoading] = useState(false)
   const [errorMsg, setErrorMsg] = useState('')
 
@@ -18,123 +19,136 @@ export default function AdminLoginPage() {
     e.preventDefault()
     setLoading(true)
     setErrorMsg('')
-
     try {
       const res = await fetch('/api/admin/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password }),
       })
-
       const data = await res.json()
       if (data.success) {
-        try { sessionStorage.setItem('said_admin_session_active', '1') } catch {}
+        try {
+          sessionStorage.setItem('said_admin_session_active', '1')
+        } catch {}
         router.push('/admin')
       } else {
-        setErrorMsg(data.error || 'Invalid credentials. Please verify your email and password.')
+        setErrorMsg(data.error || 'That email and password do not match.')
+        setLoading(false)
       }
-    } catch (err) {
-      setErrorMsg('Failed to log in. Please check your connection.')
-    } finally {
+    } catch {
+      setErrorMsg('Could not reach the server. Check your connection and try again.')
       setLoading(false)
     }
   }
 
-  return (
-    <main className="min-h-screen w-full bg-[#121212] text-[#f4efe6] flex flex-col justify-between selection:bg-[#8f6530] selection:text-white">
-      {/* Top Header Bar */}
-      <header className="w-full p-6 border-b border-[#2a2a2a] flex justify-between items-center max-w-[1440px] mx-auto">
-        <Link href="/" className="flex items-center gap-3">
-          <img
-            src="/images/satwika-logo.png"
-            alt="Satwika Studio Logo"
-            className="h-9 w-auto object-contain brightness-200"
-          />
-          <span className="font-serif text-lg tracking-[0.2em] uppercase text-white font-medium">
-            SAID ATELIER
-          </span>
-        </Link>
-        <span className="font-mono text-xs text-[#8f6530] uppercase tracking-widest font-bold">
-          ADMIN PORTAL ACCESS
-        </span>
-      </header>
+  const inputCls =
+    'w-full rounded-lg border border-[#ddd6c9] bg-white py-3 pl-11 pr-4 text-[15px] text-[#1c211e] placeholder:text-[#a39d92] transition focus:border-[#8a6531] focus:outline-none focus:ring-4 focus:ring-[#c8a165]/20'
 
-      {/* Main Login Form Container */}
-      <div className="my-auto py-12 px-6">
+  return (
+    <main className="grid min-h-screen bg-[#f3f0ea] font-sans text-[#1c211e] lg:grid-cols-[1.1fr_1fr]">
+      {/* Photo side */}
+      <div className="relative hidden overflow-hidden bg-[#1c211e] lg:block">
+        <motion.img
+          src="/images/courtyard/tt-house-psa-architecture_2.jpg"
+          alt="The Courtyard Residence by Satwika"
+          initial={{ scale: 1.08, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#1c211e] via-[#1c211e]/30 to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 p-12 text-[#f3f0ea]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#c8a165]">Studio desk</p>
+          <p className="mt-3 max-w-md font-serif text-[40px] leading-[1.08]">
+            Every enquiry, site visit and review, <em className="text-[#e6cf9e]">in one quiet place.</em>
+          </p>
+          <p className="mt-4 text-sm text-[#c8bfae]">The Courtyard Residence · Jubilee Hills</p>
+        </div>
+      </div>
+
+      {/* Form side */}
+      <div className="flex flex-col px-6 py-8 sm:px-12">
+        <div className="flex items-center justify-between">
+          <Link href="/" className="inline-flex items-center gap-2 text-sm font-medium text-[#615c54] hover:text-[#1c211e]">
+            <ArrowLeft className="h-4 w-4" /> Back to website
+          </Link>
+        </div>
+
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="max-w-md mx-auto bg-[#1a1a1a] border border-[#2a2a2a] p-8 sm:p-10 rounded-xs shadow-2xl space-y-8"
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="mx-auto my-auto w-full max-w-[400px] py-10"
         >
-          <div className="text-center space-y-3">
-            <div className="w-14 h-14 rounded-full bg-[#8f6530]/20 border border-[#8f6530] flex items-center justify-center mx-auto text-[#b89768]">
-              <KeyRound className="w-6 h-6" />
-            </div>
-            <h1 className="font-serif text-3xl font-normal text-white">
-              Studio Admin <i className="font-serif italic text-[#b89768]">Authentication</i>
-            </h1>
-            <p className="text-xs text-[#a09a8e] font-sans">
-              Enter your administrative credentials to manage terminal settings, scheduled calls, inquiries &amp; reviews.
-            </p>
-          </div>
+          <img src="/images/satwika-logo.png" alt="Satwika Architecture & Interior Design" className="mb-10 h-16 w-auto" />
+          <h1 className="font-serif text-[40px] leading-[1.05]">Welcome back</h1>
+          <p className="mt-2 text-sm text-[#615c54]">Sign in to manage enquiries, consultations, reviews and studio details.</p>
 
           {errorMsg && (
-            <div className="p-4 bg-red-950/50 border border-red-800 text-red-300 text-xs font-semibold rounded-xs">
+            <div role="alert" className="mt-6 rounded-lg border border-[#ebcdc8] bg-[#f9ebe8] px-4 py-3 text-sm text-[#8a3a30]">
               {errorMsg}
             </div>
           )}
 
-          <form onSubmit={handleLogin} className="space-y-5">
-            <div>
-              <label className="font-sans text-xs uppercase tracking-widest font-bold text-[#b89768] block mb-2 flex items-center gap-2">
-                <Mail className="w-3.5 h-3.5" /> Admin Email
-              </label>
-              <input
-                type="email"
-                value={email}
-                placeholder="Enter admin email address"
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full bg-[#121212] border border-[#333] p-4 text-sm text-white font-mono rounded-xs focus:border-[#8f6530] focus:outline-none placeholder:text-[#555]"
-                required
-              />
-            </div>
+          <form onSubmit={handleLogin} className="mt-8 space-y-5">
+            <label className="block">
+              <span className="mb-1.5 block text-[13px] font-semibold text-[#3a3833]">Email</span>
+              <span className="relative block">
+                <Mail className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8d877d]" />
+                <input type="email" autoComplete="username" required autoFocus value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@satwika.com" className={inputCls} />
+              </span>
+            </label>
 
-            <div>
-              <label className="font-sans text-xs uppercase tracking-widest font-bold text-[#b89768] block mb-2 flex items-center gap-2">
-                <Lock className="w-3.5 h-3.5" /> Admin Password
-              </label>
-              <input
-                type="password"
-                value={password}
-                placeholder="Enter admin password"
-                onChange={(e) => setPassword(e.target.value)}
-                className="w-full bg-[#121212] border border-[#333] p-4 text-sm text-white font-mono rounded-xs focus:border-[#8f6530] focus:outline-none placeholder:text-[#555]"
-                required
-              />
-            </div>
+            <label className="block">
+              <span className="mb-1.5 block text-[13px] font-semibold text-[#3a3833]">Password</span>
+              <span className="relative block">
+                <Lock className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8d877d]" />
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  autoComplete="current-password"
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  onKeyUp={(e) => setCapsLock(e.getModifierState?.('CapsLock') ?? false)}
+                  placeholder="Your admin password"
+                  className={`${inputCls} pr-12`}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((s) => !s)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-2 text-[#8d877d] hover:bg-[#f3eee5] hover:text-[#1c211e] cursor-pointer"
+                >
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
+              </span>
+              {capsLock && <span className="mt-1.5 block text-xs text-[#8a6531]">Caps Lock is on</span>}
+            </label>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-[#8f6530] text-white py-4 font-sans text-xs uppercase tracking-widest font-bold hover:bg-[#b89768] transition-colors rounded-xs shadow-lg flex items-center justify-center gap-2 pt-4"
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#1c211e] py-3.5 text-sm font-semibold text-[#f3f0ea] shadow-sm transition hover:bg-[#2c332e] disabled:opacity-70 cursor-pointer"
             >
-              {loading ? 'Authenticating...' : 'Sign In To Admin Portal'} <ArrowRight className="w-4 h-4" />
+              {loading ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" /> Signing in…
+                </>
+              ) : (
+                <>
+                  Sign in <ArrowRight className="h-4 w-4" />
+                </>
+              )}
             </button>
           </form>
 
-          <div className="pt-4 border-t border-[#2a2a2a] text-center text-[11px] font-mono text-[#777]">
-            <span className="flex items-center justify-center gap-1 text-[#b89768]">
-              <ShieldCheck className="w-3.5 h-3.5" /> Encrypted Session Security Active
-            </span>
-          </div>
+          <p className="mt-8 flex items-center gap-2 text-xs text-[#7a746a]">
+            <ShieldCheck className="h-4 w-4 text-[#2d5e34]" /> Private area. Sessions end when the browser closes or after 15 idle minutes.
+          </p>
         </motion.div>
-      </div>
 
-      {/* Footer */}
-      <footer className="w-full p-6 text-center text-xs font-mono text-[#666] border-t border-[#2a2a2a]">
-        © 2026 SAID Studio Admin Panel · All Rights Reserved.
-      </footer>
+        <p className="text-center text-xs text-[#8d877d]">© {new Date().getFullYear()} Satwika Architecture & Interior Design</p>
+      </div>
     </main>
   )
 }

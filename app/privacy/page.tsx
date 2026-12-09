@@ -1,2 +1,18 @@
 import Link from 'next/link'
-export default function PrivacyPage() { return <main className="legal-page"><Link href="/" className="brand-mark"><span>SA</span><em>SAID studio</em></Link><p className="eyebrow">Legal</p><h1>Privacy policy</h1><p>SAID respects your privacy. Information submitted through this website is used only to respond to enquiries, understand project requirements and improve our services. We do not sell personal information.</p><p>For questions about your information, email <a href="mailto:satwikaarchitects@gmail.com">satwikaarchitects@gmail.com</a>.</p><Link href="/" className="text-link">Back home</Link></main> }
+import LegalPage from '@/components/LegalPage'
+
+export default function PrivacyPage() {
+  return (
+    <LegalPage title="Privacy" italic="policy." other={{ label: 'Terms of use', href: '/terms' }}>
+      <p>
+        SAID respects your privacy. Information submitted through this website is used only to respond to enquiries,
+        understand project requirements and improve our services. We do not sell personal information.
+      </p>
+      <p>
+        For questions about your information, email{' '}
+        <a href="mailto:satwikaarchitects@gmail.com">satwikaarchitects@gmail.com</a> or{' '}
+        <Link href="/contact">contact the studio</Link>.
+      </p>
+    </LegalPage>
+  )
+}

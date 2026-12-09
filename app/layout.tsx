@@ -1,20 +1,35 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Cormorant_Garamond, Manrope } from 'next/font/google'
-import ChatBot from '@/components/ChatBot'
+import localFont from 'next/font/local'
 import './globals.css'
 
-const displayFont = Cormorant_Garamond({
-  subsets: ['latin'],
+const displayFont = localFont({
+  src: [
+    {
+      path: '../public/fonts/cormorant-garamond-normal.woff2',
+      weight: '300 700',
+      style: 'normal',
+    },
+    {
+      path: '../public/fonts/cormorant-garamond-italic.woff2',
+      weight: '300 700',
+      style: 'italic',
+    },
+  ],
   variable: '--font-serif',
-  weight: ['400', '500', '600'],
-  style: ['normal', 'italic'],
+  display: 'swap',
 })
 
-const bodyFont = Manrope({
-  subsets: ['latin'],
+const bodyFont = localFont({
+  src: [
+    {
+      path: '../public/fonts/manrope-normal.woff2',
+      weight: '200 800',
+      style: 'normal',
+    },
+  ],
   variable: '--font-sans',
-  weight: ['400', '500', '600', '700'],
+  display: 'swap',
 })
 
 const defaultUrl = process.env.VERCEL_URL
@@ -23,45 +38,44 @@ const defaultUrl = process.env.VERCEL_URL
 
 export const metadata: Metadata = {
   metadataBase: new URL(defaultUrl),
-  title: 'SAID — Architects & Interior Designers | Hyderabad',
-  description: 'SAID transforms residential and commercial spaces with thoughtful architecture, interior design and turnkey execution in Hyderabad.',
-  generator: 'v0.app',
-  keywords: ['interior design', 'interior architecture', 'fit-out', 'Hyderabad', 'Bengaluru', 'turnkey execution'],
+  title: 'SAID — Satwika Architecture & Interior Design | Hyderabad',
+  description: 'Satwika Architecture & Interior Design transforms residential and commercial spaces with thoughtful architecture, interior design and turnkey execution in Hyderabad.',
+  keywords: ['interior design', 'interior architecture', 'fit-out', 'Satwika Architecture', 'Hyderabad', 'Bengaluru', 'turnkey execution'],
   openGraph: {
-    title: 'SAID — Architects & Interior Designers',
+    title: 'SAID — Satwika Architecture & Interior Design',
     description: 'Satwika Architecture & Interior Design — Spaces made to be lived in, not simply looked at.',
+    url: 'https://satwikaarchitects.com',
+    siteName: 'SAID Studio',
+    images: [
+      {
+        url: '/images/satwika-logo.png',
+        width: 1200,
+        height: 630,
+        alt: 'Satwika Architecture & Interior Design Logo',
+      },
+    ],
     type: 'website',
   },
   icons: {
     icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
+      { url: '/images/satwika-logo.png' },
+      { url: '/favicon.ico' }
     ],
-    apple: '/apple-icon.png',
+    shortcut: '/images/satwika-logo.png',
+    apple: '/images/satwika-logo.png',
   },
 }
 
 export const viewport: Viewport = {
-  colorScheme: 'light dark',
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: 'white' },
-    { media: '(prefers-color-scheme: dark)', color: 'black' },
-  ],
+  colorScheme: 'light',
+  themeColor: '#1c211e',
 }
 
 import SmoothScroll from '@/components/SmoothScroll'
-import AmbientBackground from '@/components/AmbientBackground'
+import AutoReveal from '@/components/AutoReveal'
+import Interactions from '@/components/Interactions'
 import WhatsAppButton from '@/components/WhatsAppButton'
+import ScrollProgressBar from '@/components/ScrollProgressBar'
 
 export default function RootLayout({
   children,
@@ -70,13 +84,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${displayFont.variable} ${bodyFont.variable} antialiased relative`}>
-        <AmbientBackground />
+      <body className={`${displayFont.variable} ${bodyFont.variable} antialiased relative s-grain`}>
+        <ScrollProgressBar />
         <SmoothScroll>
           {children}
         </SmoothScroll>
+        <AutoReveal />
+        <Interactions />
         <WhatsAppButton />
-        <ChatBot />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

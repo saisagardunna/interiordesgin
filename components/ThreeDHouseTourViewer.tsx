@@ -248,16 +248,16 @@ export default function ThreeDHouseTourViewer({
   return (
     <div
       ref={containerRef}
-      className={`relative w-full aspect-[16/10] min-h-[360px] sm:min-h-[440px] bg-[#121212] border border-[#dfd8cb] rounded-xs overflow-hidden select-none group shadow-lg ${className}`}
+      className={`relative w-full aspect-[16/10] min-h-[360px] sm:min-h-[440px] bg-[#1c211e] border border-[#e2ddd3] rounded-xs overflow-hidden select-none group shadow-lg ${className}`}
     >
       {/* Loading Overlay */}
       {!isLoaded && (
-        <div className="absolute inset-0 z-30 flex flex-col items-center justify-center bg-[#171717] text-white">
-          <div className="w-10 h-10 border-2 border-[#b89768]/30 border-t-[#b89768] rounded-full animate-spin mb-4" />
+        <div className="absolute inset-0 z-30 flex flex-col items-center justify-center bg-[#1c211e] text-white">
+          <div className="w-10 h-10 border-2 border-[#c8a165]/30 border-t-[#c8a165] rounded-full animate-spin mb-4" />
           <p className="font-sans text-xs uppercase tracking-[0.25em] text-white/80 mb-1 font-bold">
             Loading 3D House Tour
           </p>
-          <span className="font-sans text-base font-bold text-[#b89768]">{loadProgress}%</span>
+          <span className="font-sans text-base font-bold text-[#c8a165]">{loadProgress}%</span>
         </div>
       )}
 
@@ -277,7 +277,7 @@ export default function ThreeDHouseTourViewer({
       {/* Top HUD Bar */}
       <div className="absolute top-4 left-4 right-4 flex items-center justify-between z-20 pointer-events-none">
         <div className="flex items-center gap-2 bg-black/65 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/20 text-white">
-          <Compass className="w-3.5 h-3.5 text-[#b89768]" />
+          <Compass className="w-3.5 h-3.5 text-[#c8a165]" />
           <span className="font-sans text-[10px] uppercase tracking-widest text-white/90 font-semibold">
             3D Orbit View · {Math.round((currentFrame / totalFrames) * 360)}°
           </span>
@@ -290,21 +290,21 @@ export default function ThreeDHouseTourViewer({
               else if (playbackSpeed === 0.85) setPlaybackSpeed(1.2)
               else setPlaybackSpeed(0.5)
             }}
-            className="px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/20 text-white hover:text-[#b89768] hover:border-[#b89768] transition-colors font-sans text-[10px] font-bold"
+            className="px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/20 text-white hover:text-[#c8a165] hover:border-[#c8a165] transition-colors font-sans text-[10px] font-bold"
             title="Toggle Rotation Speed"
           >
             {playbackSpeed}x
           </button>
           <button
             onClick={() => setAutoRotate(!autoRotate)}
-            className="p-2 rounded-full bg-black/65 backdrop-blur-md border border-white/20 text-white hover:text-[#b89768] hover:border-[#b89768] transition-colors"
+            className="p-2 rounded-full bg-black/65 backdrop-blur-md border border-white/20 text-white hover:text-[#c8a165] hover:border-[#c8a165] transition-colors"
             title={autoRotate ? 'Pause Auto Rotate' : 'Start Auto Rotate'}
           >
             {autoRotate ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
           </button>
           <button
             onClick={toggleFullscreen}
-            className="p-2 rounded-full bg-black/65 backdrop-blur-md border border-white/20 text-white hover:text-[#b89768] hover:border-[#b89768] transition-colors"
+            className="p-2 rounded-full bg-black/65 backdrop-blur-md border border-white/20 text-white hover:text-[#c8a165] hover:border-[#c8a165] transition-colors"
             title="Toggle Fullscreen"
           >
             {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
@@ -319,9 +319,9 @@ export default function ThreeDHouseTourViewer({
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ repeat: Infinity, repeatType: 'reverse', duration: 2.2 }}
-            className="flex items-center gap-2.5 bg-black/75 backdrop-blur-md text-white px-5 py-2.5 rounded-full border border-[#b89768]/50 shadow-xl"
+            className="flex items-center gap-2.5 bg-black/75 backdrop-blur-md text-white px-5 py-2.5 rounded-full border border-[#c8a165]/50 shadow-xl"
           >
-            <Move className="w-4 h-4 text-[#b89768]" />
+            <Move className="w-4 h-4 text-[#c8a165]" />
             <span className="font-sans text-xs uppercase tracking-widest text-white/90 font-semibold">
               Drag mouse to rotate 3D house ↔
             </span>
@@ -332,14 +332,14 @@ export default function ThreeDHouseTourViewer({
       {/* Bottom Controls & Hotspots Bar */}
       <div className="absolute bottom-4 left-4 right-4 z-20 flex flex-col sm:flex-row items-center justify-between gap-3 pointer-events-auto">
         <div className="flex items-center gap-1.5 bg-black/75 backdrop-blur-md p-1.5 rounded-lg border border-white/20 max-w-full overflow-x-auto">
-          <Layers className="w-3.5 h-3.5 text-[#b89768] ml-2 mr-1 hidden sm:block" />
+          <Layers className="w-3.5 h-3.5 text-[#c8a165] ml-2 mr-1 hidden sm:block" />
           {ROOM_HOTSPOTS.map((hotspot) => (
             <button
               key={hotspot.name}
               onClick={() => jumpToHotspot(hotspot.frame)}
               className={`px-3 py-1.5 rounded-md font-sans text-[10px] uppercase tracking-wider transition-colors whitespace-nowrap font-bold ${
                 Math.abs(currentFrame - hotspot.frame) < 12
-                  ? 'bg-[#8f6530] text-white shadow-md'
+                  ? 'bg-[#8a6531] text-white shadow-md'
                   : 'text-white/80 hover:text-white hover:bg-white/15'
               }`}
             >
@@ -354,7 +354,7 @@ export default function ThreeDHouseTourViewer({
           </span>
           <button
             onClick={() => jumpToHotspot(1)}
-            className="p-1 hover:text-[#b89768] transition-colors"
+            className="p-1 hover:text-[#c8a165] transition-colors"
             title="Reset 3D View"
           >
             <RotateCcw className="w-3.5 h-3.5" />

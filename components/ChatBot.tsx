@@ -132,7 +132,7 @@ function FormattedMessage({
   const paragraphs = strippedText.split('\n\n')
 
   return (
-    <div className="space-y-2 text-xs md:text-sm leading-relaxed text-[#e5e0d8]">
+    <div className="space-y-2 text-xs md:text-sm leading-relaxed text-[#ebe7df]">
       {paragraphs.map((para, pIdx) => {
         const lines = para.split('\n')
         const isList = lines.every((line) => line.trim().startsWith('- ') || line.trim().startsWith('* ') || /^\d+\./.test(line.trim()))
@@ -182,10 +182,10 @@ function FormattedMessage({
           {hasQuizAction && (
             <button
               onClick={onToggleQuiz}
-              className="w-full p-2 bg-[#1f1a14] hover:bg-[#2e261e] border border-[#8f6530]/40 rounded-xl text-left flex items-center justify-between text-xs text-[#d4af37] transition-colors"
+              className="w-full p-2 bg-[#1f1a14] hover:bg-[#2e261e] border border-[#8a6531]/40 rounded-xl text-left flex items-center justify-between text-xs text-[#c8a165] transition-colors"
             >
               <span className="flex items-center gap-1.5 font-medium">
-                <Palette className="w-3.5 h-3.5 text-[#8f6530]" /> Interactive Design Style Quiz
+                <Palette className="w-3.5 h-3.5 text-[#8a6531]" /> Interactive Design Style Quiz
               </span>
               <ArrowRight className="w-3 h-3" />
             </button>
@@ -194,10 +194,10 @@ function FormattedMessage({
           {hasChecklistAction && (
             <button
               onClick={onToggleChecklist}
-              className="w-full p-2 bg-[#1f1a14] hover:bg-[#2e261e] border border-[#8f6530]/40 rounded-xl text-left flex items-center justify-between text-xs text-[#d4af37] transition-colors"
+              className="w-full p-2 bg-[#1f1a14] hover:bg-[#2e261e] border border-[#8a6531]/40 rounded-xl text-left flex items-center justify-between text-xs text-[#c8a165] transition-colors"
             >
               <span className="flex items-center gap-1.5 font-medium">
-                <CheckSquare className="w-3.5 h-3.5 text-[#8f6530]" /> Room-by-Room Scope Planner
+                <CheckSquare className="w-3.5 h-3.5 text-[#8a6531]" /> Room-by-Room Scope Planner
               </span>
               <ArrowRight className="w-3 h-3" />
             </button>
@@ -206,10 +206,10 @@ function FormattedMessage({
           {hasEstimateAction && (
             <button
               onClick={onToggleEstimator}
-              className="w-full p-2 bg-[#1f1a14] hover:bg-[#2e261e] border border-[#8f6530]/40 rounded-xl text-left flex items-center justify-between text-xs text-[#d4af37] transition-colors"
+              className="w-full p-2 bg-[#1f1a14] hover:bg-[#2e261e] border border-[#8a6531]/40 rounded-xl text-left flex items-center justify-between text-xs text-[#c8a165] transition-colors"
             >
               <span className="flex items-center gap-1.5 font-medium">
-                <Calculator className="w-3.5 h-3.5 text-[#8f6530]" /> Launch Scope &amp; Budget Calculator
+                <Calculator className="w-3.5 h-3.5 text-[#8a6531]" /> Launch Scope &amp; Budget Calculator
               </span>
               <ArrowRight className="w-3 h-3" />
             </button>
@@ -225,7 +225,7 @@ function renderInlineMarkdown(text: string): string {
   html = html.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   html = html.replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-white">$1</strong>')
   html = html.replace(/\*(.*?)\*/g, '<em class="italic text-[#c9c0b2]">$1</em>')
-  html = html.replace(/`(.*?)`/g, '<code class="bg-[#262626] text-[#b89768] px-1 py-0.5 rounded font-mono text-[11px]">$1</code>')
+  html = html.replace(/`(.*?)`/g, '<code class="bg-[#2c2a26] text-[#c8a165] px-1 py-0.5 rounded font-mono text-[11px]">$1</code>')
   return html
 }
 
@@ -255,37 +255,42 @@ export default function ChatBot() {
     'Custom Wardrobes',
   ])
 
-  const [messages, setMessages] = useState<Message[]>(() => {
-    if (typeof window !== 'undefined') {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY)
-        if (saved) {
-          const parsed = JSON.parse(saved)
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed
-        }
-      } catch (e) {
-        console.error('Failed to load saved messages', e)
-      }
-    }
-    return [
-      {
-        id: 'welcome',
-        role: 'assistant',
-        content: `Welcome to **SAID Studio Concierge** (Satwika Architecture & Interior Design).
+  const [messages, setMessages] = useState<Message[]>([
+    {
+      id: 'welcome',
+      role: 'assistant',
+      content: `Welcome to **SAID Studio Concierge** (Satwika Architecture & Interior Design).
 
 I am your dedicated spatial design consultant. How can I assist you with your residential or commercial space today?
 
 [ACTION:WHATSAPP]
 SUGGESTIONS: Help me find my design style | Show me completed projects | How does your process work?`,
-        timestamp: formatTimestamp(),
-      },
-    ]
-  })
+      timestamp: 'Just now',
+    },
+  ])
 
   const messagesEndRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
+  const isMountedRef = useRef(false)
 
   useEffect(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY)
+      if (saved) {
+        const parsed = JSON.parse(saved)
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          setMessages(parsed)
+        }
+      }
+    } catch (e) {
+      console.error('Failed to load saved messages', e)
+    } finally {
+      isMountedRef.current = true
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!isMountedRef.current) return
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(messages))
     } catch (e) {
@@ -428,7 +433,7 @@ SUGGESTIONS: Help me find my design style | Show me completed projects`,
             className="group relative w-22 h-22 sm:w-28 sm:h-28 bg-transparent border-0 outline-none p-0 cursor-pointer flex items-center justify-center transition-transform duration-300 hover:scale-110 focus:outline-none"
           >
             <img
-              src="/chatbot.gif"
+              src="/ai-animation-flow-1.gif"
               alt="SAID Studio Concierge"
               className="w-full h-full object-contain filter drop-shadow-[0_6px_16px_rgba(0,0,0,0.4)] transition-transform duration-300 group-hover:scale-105"
             />
@@ -455,10 +460,10 @@ SUGGESTIONS: Help me find my design style | Show me completed projects`,
             }`}
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-4 py-3 bg-[#141311] border-b border-[#242019] select-none shrink-0">
+            <div className="flex items-center justify-between px-4 py-3 bg-[#141311] border-b border-[#2c2a26] select-none shrink-0">
               <div className="flex items-center gap-3">
                 <div className="relative w-10 h-10 bg-transparent flex-shrink-0 flex items-center justify-center">
-                  <img src="/chatbot.gif" alt="SAID Concierge" className="w-full h-full object-contain filter drop-shadow-sm" />
+                  <img src="/ai-animation-flow-1.gif" alt="SAID Concierge" className="w-full h-full object-contain filter drop-shadow-sm" />
                   <span className="absolute bottom-0 right-0 w-2 h-2 bg-emerald-500 rounded-full" />
                 </div>
                 <div>
@@ -474,7 +479,7 @@ SUGGESTIONS: Help me find my design style | Show me completed projects`,
               <div className="flex items-center gap-1 text-[#888]">
                 <button
                   onClick={() => setShowSearch(!showSearch)}
-                  className={`p-1.5 rounded-lg transition-colors ${showSearch ? 'text-[#d4af37]' : 'hover:text-white'}`}
+                  className={`p-1.5 rounded-lg transition-colors ${showSearch ? 'text-[#c8a165]' : 'hover:text-white'}`}
                   title="Search Chat"
                 >
                   <Search className="w-3.5 h-3.5" />
@@ -512,13 +517,13 @@ SUGGESTIONS: Help me find my design style | Show me completed projects`,
 
             {/* Quick Search Bar toggle */}
             {!isMinimized && showSearch && (
-              <div className="p-2 bg-[#12100e] border-b border-[#221e18] flex items-center gap-2">
+              <div className="p-2 bg-[#12100e] border-b border-[#2c2a26] flex items-center gap-2">
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search in chat history..."
-                  className="flex-1 bg-[#1a1815] border border-[#2a241d] px-2.5 py-1 text-xs text-white placeholder-[#777] rounded outline-none"
+                  className="flex-1 bg-[#1c211e] border border-[#2a241d] px-2.5 py-1 text-xs text-white placeholder-[#777] rounded outline-none"
                 />
                 {searchQuery && (
                   <button onClick={() => setSearchQuery('')} className="text-xs text-[#888] hover:text-white">
@@ -535,8 +540,8 @@ SUGGESTIONS: Help me find my design style | Show me completed projects`,
                   onClick={() => setActiveDrawer(activeDrawer === 'quiz' ? null : 'quiz')}
                   className={`flex items-center gap-1 px-2.5 py-1 rounded-md border transition-all flex-shrink-0 ${
                     activeDrawer === 'quiz'
-                      ? 'bg-[#8f6530] text-white border-[#b89768]'
-                      : 'bg-[#161412] text-[#c9c0b2] border-[#26201a] hover:border-[#8f6530]'
+                      ? 'bg-[#8a6531] text-white border-[#c8a165]'
+                      : 'bg-[#161412] text-[#c9c0b2] border-[#2c2a26] hover:border-[#8a6531]'
                   }`}
                 >
                   <Palette className="w-3.5 h-3.5" /> Style Quiz
@@ -545,8 +550,8 @@ SUGGESTIONS: Help me find my design style | Show me completed projects`,
                   onClick={() => setActiveDrawer(activeDrawer === 'checklist' ? null : 'checklist')}
                   className={`flex items-center gap-1 px-2.5 py-1 rounded-md border transition-all flex-shrink-0 ${
                     activeDrawer === 'checklist'
-                      ? 'bg-[#8f6530] text-white border-[#b89768]'
-                      : 'bg-[#161412] text-[#c9c0b2] border-[#26201a] hover:border-[#8f6530]'
+                      ? 'bg-[#8a6531] text-white border-[#c8a165]'
+                      : 'bg-[#161412] text-[#c9c0b2] border-[#2c2a26] hover:border-[#8a6531]'
                   }`}
                 >
                   <CheckSquare className="w-3.5 h-3.5" /> Scope Planner
@@ -555,8 +560,8 @@ SUGGESTIONS: Help me find my design style | Show me completed projects`,
                   onClick={() => setActiveDrawer(activeDrawer === 'estimator' ? null : 'estimator')}
                   className={`flex items-center gap-1 px-2.5 py-1 rounded-md border transition-all flex-shrink-0 ${
                     activeDrawer === 'estimator'
-                      ? 'bg-[#8f6530] text-white border-[#b89768]'
-                      : 'bg-[#161412] text-[#c9c0b2] border-[#26201a] hover:border-[#8f6530]'
+                      ? 'bg-[#8a6531] text-white border-[#c8a165]'
+                      : 'bg-[#161412] text-[#c9c0b2] border-[#2c2a26] hover:border-[#8a6531]'
                   }`}
                 >
                   <Calculator className="w-3.5 h-3.5" /> Estimator
@@ -565,8 +570,8 @@ SUGGESTIONS: Help me find my design style | Show me completed projects`,
                   onClick={() => setActiveDrawer(activeDrawer === 'projects' ? null : 'projects')}
                   className={`flex items-center gap-1 px-2.5 py-1 rounded-md border transition-all flex-shrink-0 ${
                     activeDrawer === 'projects'
-                      ? 'bg-[#8f6530] text-white border-[#b89768]'
-                      : 'bg-[#161412] text-[#c9c0b2] border-[#26201a] hover:border-[#8f6530]'
+                      ? 'bg-[#8a6531] text-white border-[#c8a165]'
+                      : 'bg-[#161412] text-[#c9c0b2] border-[#2c2a26] hover:border-[#8a6531]'
                   }`}
                 >
                   <Building className="w-3.5 h-3.5" /> Projects
@@ -586,11 +591,11 @@ SUGGESTIONS: Help me find my design style | Show me completed projects`,
                   data-lenis-prevent-touch="true"
                   onWheel={handleScrollIsolation}
                   onTouchMove={handleScrollIsolation}
-                  className="bg-[#12100e] border-b border-[#242019] p-3 text-xs space-y-2.5 shrink-0 overflow-hidden overscroll-contain"
+                  className="bg-[#12100e] border-b border-[#2c2a26] p-3 text-xs space-y-2.5 shrink-0 overflow-hidden overscroll-contain"
                 >
-                  <div className="flex items-center justify-between border-b border-[#221e18] pb-1.5">
+                  <div className="flex items-center justify-between border-b border-[#2c2a26] pb-1.5">
                     <span className="font-serif text-xs font-semibold text-white flex items-center gap-1.5">
-                      <Palette className="w-3.5 h-3.5 text-[#8f6530]" /> Find My Architectural Style &amp; Palette
+                      <Palette className="w-3.5 h-3.5 text-[#8a6531]" /> Find My Architectural Style &amp; Palette
                     </span>
                     <button onClick={() => setActiveDrawer(null)} className="text-[#888] hover:text-white p-0.5">
                       <X className="w-3.5 h-3.5" />
@@ -603,7 +608,7 @@ SUGGESTIONS: Help me find my design style | Show me completed projects`,
                       <select
                         value={quizMaterial}
                         onChange={(e) => setQuizMaterial(e.target.value)}
-                        className="w-full bg-[#1a1815] border border-[#28221b] text-white rounded p-1 text-xs outline-none"
+                        className="w-full bg-[#1c211e] border border-[#28221b] text-white rounded p-1 text-xs outline-none"
                       >
                         <option value="walnut">American Walnut &amp; Fluted Baffles</option>
                         <option value="teak">Warm Teak &amp; Organic Rattan</option>
@@ -616,7 +621,7 @@ SUGGESTIONS: Help me find my design style | Show me completed projects`,
                       <select
                         value={quizMood}
                         onChange={(e) => setQuizMood(e.target.value)}
-                        className="w-full bg-[#1a1815] border border-[#28221b] text-white rounded p-1 text-xs outline-none"
+                        className="w-full bg-[#1c211e] border border-[#28221b] text-white rounded p-1 text-xs outline-none"
                       >
                         <option value="warm">3000K Warm Ambient Strip Lights</option>
                         <option value="daylight">Sunlit &amp; Frameless Glass</option>
@@ -630,7 +635,7 @@ SUGGESTIONS: Help me find my design style | Show me completed projects`,
                       setActiveDrawer(null)
                       handleSend(`Suggest an architectural design palette based on my selections: Wood (${quizMaterial}), Lighting (${quizMood}).`)
                     }}
-                    className="w-full py-1.5 bg-[#8f6530] text-white text-xs font-semibold rounded shadow hover:bg-[#b89768] transition-colors flex items-center justify-center gap-1"
+                    className="w-full py-1.5 bg-[#8a6531] text-white text-xs font-semibold rounded shadow hover:bg-[#c8a165] transition-colors flex items-center justify-center gap-1"
                   >
                     Generate Material Profile <ArrowRight className="w-3 h-3" />
                   </button>
@@ -647,11 +652,11 @@ SUGGESTIONS: Help me find my design style | Show me completed projects`,
                   data-lenis-prevent-touch="true"
                   onWheel={handleScrollIsolation}
                   onTouchMove={handleScrollIsolation}
-                  className="bg-[#12100e] border-b border-[#242019] p-3 text-xs space-y-2.5 shrink-0 overflow-hidden overscroll-contain"
+                  className="bg-[#12100e] border-b border-[#2c2a26] p-3 text-xs space-y-2.5 shrink-0 overflow-hidden overscroll-contain"
                 >
-                  <div className="flex items-center justify-between border-b border-[#221e18] pb-1.5">
+                  <div className="flex items-center justify-between border-b border-[#2c2a26] pb-1.5">
                     <span className="font-serif text-xs font-semibold text-white flex items-center gap-1.5">
-                      <CheckSquare className="w-3.5 h-3.5 text-[#8f6530]" /> Room-by-Room Scope Selection
+                      <CheckSquare className="w-3.5 h-3.5 text-[#8a6531]" /> Room-by-Room Scope Selection
                     </span>
                     <button onClick={() => setActiveDrawer(null)} className="text-[#888] hover:text-white p-0.5">
                       <X className="w-3.5 h-3.5" />
@@ -673,12 +678,12 @@ SUGGESTIONS: Help me find my design style | Show me completed projects`,
                         onClick={() => toggleChecklistScope(item)}
                         className={`p-1.5 text-left rounded border text-[11px] font-medium transition-colors flex items-center gap-1.5 ${
                           checkedScope.includes(item)
-                            ? 'bg-[#8f6530]/20 border-[#8f6530] text-white'
-                            : 'bg-[#181613] border-[#26201a] text-[#888]'
+                            ? 'bg-[#8a6531]/20 border-[#8a6531] text-white'
+                            : 'bg-[#181613] border-[#2c2a26] text-[#888]'
                         }`}
                       >
                         <span className={`w-3 h-3 rounded-xs border flex items-center justify-center text-[9px] ${
-                          checkedScope.includes(item) ? 'bg-[#8f6530] border-[#b89768] text-white' : 'border-[#555]'
+                          checkedScope.includes(item) ? 'bg-[#8a6531] border-[#c8a165] text-white' : 'border-[#555]'
                         }`}>
                           {checkedScope.includes(item) && '✓'}
                         </span>
@@ -692,7 +697,7 @@ SUGGESTIONS: Help me find my design style | Show me completed projects`,
                       setActiveDrawer(null)
                       handleSend(`Can you guide me on designing these selected scope items: ${checkedScope.join(', ')}?`)
                     }}
-                    className="w-full py-1.5 bg-[#8f6530] text-white text-xs font-semibold rounded shadow hover:bg-[#b89768] transition-colors flex items-center justify-center gap-1"
+                    className="w-full py-1.5 bg-[#8a6531] text-white text-xs font-semibold rounded shadow hover:bg-[#c8a165] transition-colors flex items-center justify-center gap-1"
                   >
                     Ask Concierge About Selected Scope <ArrowRight className="w-3 h-3" />
                   </button>
@@ -709,11 +714,11 @@ SUGGESTIONS: Help me find my design style | Show me completed projects`,
                   data-lenis-prevent-touch="true"
                   onWheel={handleScrollIsolation}
                   onTouchMove={handleScrollIsolation}
-                  className="bg-[#12100e] border-b border-[#242019] p-3 text-xs space-y-2.5 shrink-0 overflow-hidden overscroll-contain"
+                  className="bg-[#12100e] border-b border-[#2c2a26] p-3 text-xs space-y-2.5 shrink-0 overflow-hidden overscroll-contain"
                 >
-                  <div className="flex items-center justify-between border-b border-[#221e18] pb-1.5">
+                  <div className="flex items-center justify-between border-b border-[#2c2a26] pb-1.5">
                     <span className="font-serif text-xs font-semibold text-white flex items-center gap-1.5">
-                      <Calculator className="w-3.5 h-3.5 text-[#8f6530]" /> Scope &amp; Budget Estimator
+                      <Calculator className="w-3.5 h-3.5 text-[#8a6531]" /> Scope &amp; Budget Estimator
                     </span>
                     <button onClick={() => setActiveDrawer(null)} className="text-[#888] hover:text-white p-0.5">
                       <X className="w-3.5 h-3.5" />
@@ -726,7 +731,7 @@ SUGGESTIONS: Help me find my design style | Show me completed projects`,
                       <select
                         value={estimatorSpace}
                         onChange={(e) => setEstimatorSpace(e.target.value)}
-                        className="w-full bg-[#1a1815] border border-[#28221b] text-white rounded p-1 text-xs outline-none"
+                        className="w-full bg-[#1c211e] border border-[#28221b] text-white rounded p-1 text-xs outline-none"
                       >
                         <option value="2bhk">2BHK Residence</option>
                         <option value="3bhk">3BHK Residence</option>
@@ -740,7 +745,7 @@ SUGGESTIONS: Help me find my design style | Show me completed projects`,
                       <select
                         value={estimatorStyle}
                         onChange={(e) => setEstimatorStyle(e.target.value)}
-                        className="w-full bg-[#1a1815] border border-[#28221b] text-white rounded p-1 text-xs outline-none"
+                        className="w-full bg-[#1c211e] border border-[#28221b] text-white rounded p-1 text-xs outline-none"
                       >
                         <option value="luxury">Modern Luxury</option>
                         <option value="minimalist">Minimalist Stone</option>
@@ -749,8 +754,8 @@ SUGGESTIONS: Help me find my design style | Show me completed projects`,
                     </div>
                   </div>
 
-                  <div className="p-2.5 bg-[#090807] border border-[#8f6530]/30 rounded-lg space-y-1 text-left">
-                    <div className="font-serif text-xs text-[#d4af37] font-semibold font-bold">
+                  <div className="p-2.5 bg-[#090807] border border-[#8a6531]/30 rounded-lg space-y-1 text-left">
+                    <div className="font-serif text-xs text-[#c8a165] font-semibold font-bold">
                       {estimatorSpace === '2bhk' && '2BHK Residence (1,200 – 1,600 sq.ft)'}
                       {estimatorSpace === '3bhk' && '3BHK Residence (1,800 – 2,600 sq.ft)'}
                       {estimatorSpace === 'villa' && 'Luxury Villa / Estate (3,500+ sq.ft)'}
@@ -773,11 +778,11 @@ SUGGESTIONS: Help me find my design style | Show me completed projects`,
                   data-lenis-prevent-touch="true"
                   onWheel={handleScrollIsolation}
                   onTouchMove={handleScrollIsolation}
-                  className="bg-[#12100e] border-b border-[#242019] p-3 text-xs space-y-2.5 shrink-0 overflow-hidden overscroll-contain"
+                  className="bg-[#12100e] border-b border-[#2c2a26] p-3 text-xs space-y-2.5 shrink-0 overflow-hidden overscroll-contain"
                 >
-                  <div className="flex items-center justify-between border-b border-[#221e18] pb-1.5">
+                  <div className="flex items-center justify-between border-b border-[#2c2a26] pb-1.5">
                     <span className="font-serif text-xs font-semibold text-white flex items-center gap-1.5">
-                      <Building className="w-3.5 h-3.5 text-[#8f6530]" /> Portfolio Showcase
+                      <Building className="w-3.5 h-3.5 text-[#8a6531]" /> Portfolio Showcase
                     </span>
                     <button onClick={() => setActiveDrawer(null)} className="text-[#888] hover:text-white p-0.5">
                       <X className="w-3.5 h-3.5" />
@@ -795,13 +800,13 @@ SUGGESTIONS: Help me find my design style | Show me completed projects`,
                     {FEATURED_PROJECTS.map((proj) => (
                       <div
                         key={proj.id}
-                        className="p-1.5 bg-[#181613] border border-[#26201a] rounded flex items-center gap-2 hover:border-[#8f6530] transition-colors cursor-pointer"
+                        className="p-1.5 bg-[#181613] border border-[#2c2a26] rounded flex items-center gap-2 hover:border-[#8a6531] transition-colors cursor-pointer"
                         onClick={() => {
                           setActiveDrawer(null)
                           handleSend(`Tell me more about: ${proj.title}`)
                         }}
                       >
-                        <div className="w-10 h-10 bg-[#221e18] rounded overflow-hidden flex-shrink-0">
+                        <div className="w-10 h-10 bg-[#2c2a26] rounded overflow-hidden flex-shrink-0">
                           <img
                             src={proj.image}
                             alt={proj.title}
@@ -841,8 +846,8 @@ SUGGESTIONS: Help me find my design style | Show me completed projects`,
                       <div
                         className={`relative max-w-[88%] rounded-xl px-3.5 py-2.5 shadow-md ${
                           msg.role === 'user'
-                            ? 'bg-[#8f6530] text-white rounded-br-none'
-                            : 'bg-[#141311] border border-[#242019] rounded-bl-none text-[#e5e0d8]'
+                            ? 'bg-[#8a6531] text-white rounded-br-none'
+                            : 'bg-[#141311] border border-[#2c2a26] rounded-bl-none text-[#ebe7df]'
                         }`}
                       >
                         {msg.role === 'assistant' ? (
@@ -875,7 +880,7 @@ SUGGESTIONS: Help me find my design style | Show me completed projects`,
                               key={sIdx}
                               onClick={() => handleSend(sug)}
                               disabled={isLoading}
-                              className="text-[10px] text-[#d4af37] bg-[#161411] hover:bg-[#8f6530]/30 border border-[#8f6530]/40 px-2 py-0.5 rounded-full transition-colors font-sans flex items-center gap-1"
+                              className="text-[10px] text-[#c8a165] bg-[#161411] hover:bg-[#8a6531]/30 border border-[#8a6531]/40 px-2 py-0.5 rounded-full transition-colors font-sans flex items-center gap-1"
                             >
                               <span>{sug}</span> <ArrowRight className="w-2.5 h-2.5" />
                             </button>
@@ -889,13 +894,13 @@ SUGGESTIONS: Help me find my design style | Show me completed projects`,
 
                   {isLoading && (
                     <div className="flex flex-col items-start">
-                      <div className="bg-[#141311] border border-[#242019] rounded-xl rounded-bl-none px-3.5 py-2.5 flex items-center gap-2">
-                        <Sparkles className="w-3.5 h-3.5 text-[#8f6530] animate-spin" />
+                      <div className="bg-[#141311] border border-[#2c2a26] rounded-xl rounded-bl-none px-3.5 py-2.5 flex items-center gap-2">
+                        <Sparkles className="w-3.5 h-3.5 text-[#8a6531] animate-spin" />
                         <div className="flex items-center gap-1 text-xs text-[#c9c0b2]">
                           <span>Thinking</span>
-                          <span className="w-1 h-1 bg-[#8f6530] rounded-full animate-bounce [animation-delay:-0.3s]" />
-                          <span className="w-1 h-1 bg-[#8f6530] rounded-full animate-bounce [animation-delay:-0.15s]" />
-                          <span className="w-1 h-1 bg-[#8f6530] rounded-full animate-bounce" />
+                          <span className="w-1 h-1 bg-[#8a6531] rounded-full animate-bounce [animation-delay:-0.3s]" />
+                          <span className="w-1 h-1 bg-[#8a6531] rounded-full animate-bounce [animation-delay:-0.15s]" />
+                          <span className="w-1 h-1 bg-[#8a6531] rounded-full animate-bounce" />
                         </div>
                       </div>
                     </div>
@@ -918,7 +923,7 @@ SUGGESTIONS: Help me find my design style | Show me completed projects`,
                       key={prompt.label}
                       onClick={() => handleSend(prompt.query)}
                       disabled={isLoading}
-                      className="flex-shrink-0 text-[10px] text-[#c9c0b2] bg-[#141210] hover:bg-[#8f6530]/20 hover:text-white border border-[#221d17] hover:border-[#8f6530]/50 px-2 py-0.5 rounded-full transition-all"
+                      className="flex-shrink-0 text-[10px] text-[#c9c0b2] bg-[#141210] hover:bg-[#8a6531]/20 hover:text-white border border-[#221d17] hover:border-[#8a6531]/50 px-2 py-0.5 rounded-full transition-all"
                     >
                       {prompt.label}
                     </button>
@@ -932,7 +937,7 @@ SUGGESTIONS: Help me find my design style | Show me completed projects`,
                       e.preventDefault()
                       handleSend()
                     }}
-                    className="flex items-center gap-2 bg-[#181613] border border-[#26201a] focus-within:border-[#8f6530] rounded-xl px-3 py-1.5 transition-colors"
+                    className="flex items-center gap-2 bg-[#181613] border border-[#2c2a26] focus-within:border-[#8a6531] rounded-xl px-3 py-1.5 transition-colors"
                   >
                     <input
                       ref={inputRef}
@@ -948,7 +953,7 @@ SUGGESTIONS: Help me find my design style | Show me completed projects`,
                       type="submit"
                       disabled={!input.trim() || isLoading}
                       aria-label="Send"
-                      className="p-1 text-[#8f6530] hover:text-white disabled:opacity-30 transition-colors"
+                      className="p-1 text-[#8a6531] hover:text-white disabled:opacity-30 transition-colors"
                     >
                       <Send className="w-3.5 h-3.5" />
                     </button>

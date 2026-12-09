@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { getInquiries, addInquiry, deleteInquiry } from '@/lib/adminStore'
+import { getInquiries, addInquiry, deleteInquiry, updateInquiry, LEAD_STATUSES, LeadStatus } from '@/lib/adminStore'
 import { isAuthorizedAdmin } from '@/lib/auth'
 
 export async function GET() {
@@ -53,5 +53,29 @@ export async function DELETE(request: Request) {
     return NextResponse.json({ success })
   } catch (error) {
     return NextResponse.json({ success: false, error: 'Failed to delete inquiry' }, { status: 500 })
+  }
+}
+
+export async function PUT(request: Request) {
+  const authorized = await isAuthorizedAdmin()
+  if (!authorized) {
+    return NextResponse.json({ success: false, error: 'Unauthorized access' }, { status: 401 })
+  }
+  try {
+    const { id, status, adminNotes, followUpDate } = await request.json()
+    if (!id) {
+      return NextResponse.json({ success: false, error: 'Inquiry ID required' }, { status: 400 })
+    }
+    if (status !== undefined && !LEAD_STATUSES.includes(status as LeadStatus)) {
+      return NextResponse.json({ success: false, error: 'Unknown lead status' }, { status: 400 })
+    }
+    await updateInquiry(String(id), {
+      status: status as LeadStatus | undefined,
+      adminNotes: adminNotes !== undefined ? String(adminNotes).slice(0, 4000) : undefined,
+      followUpDate: followUpDate !== undefined ? String(followUpDate).slice(0, 10) : undefined,
+    })
+    return NextResponse.json({ success: true })
+  } catch (error) {
+    return NextResponse.json({ success: false, error: 'Failed to update inquiry' }, { status: 500 })
   }
 }

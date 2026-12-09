@@ -39,7 +39,14 @@ export interface InquiryItem {
   coordinates?: string
   googleMapsUrl?: string
   submittedAt: string
+  // Admin-only lead tracking
+  status?: LeadStatus
+  adminNotes?: string
+  followUpDate?: string // YYYY-MM-DD
 }
+
+export type LeadStatus = 'New' | 'Contacted' | 'Site visit' | 'Quoted' | 'Won' | 'Lost'
+export const LEAD_STATUSES: LeadStatus[] = ['New', 'Contacted', 'Site visit', 'Quoted', 'Won', 'Lost']
 
 export interface StudioSettings {
   contactEmail: string
@@ -153,6 +160,14 @@ let settingsStore: StudioSettings = {
 const deletedCallIds = new Set<string>()
 const deletedInquiryIds = new Set<string>()
 const deletedReviewIds = new Set<string>()
+
+// Lead-tracking fields kept server-side even when the Supabase table lacks the columns
+type InquiryMeta = Pick<InquiryItem, 'status' | 'adminNotes' | 'followUpDate'>
+const inquiryMeta = new Map<string, InquiryMeta>()
+function withMeta(i: InquiryItem): InquiryItem {
+  const m = inquiryMeta.get(i.id)
+  return m ? { ...i, ...m } : i
+}
 
 // ----------------------
 // SCHEDULED CALLS
@@ -268,6 +283,9 @@ export async function getInquiries(): Promise<InquiryItem[]> {
           coordinates: i.coordinates || '',
           googleMapsUrl: i.googleMapsUrl || i.google_maps_url || '',
           submittedAt: i.submittedAt || i.submitted_at || new Date().toISOString(),
+          status: (i.status || i.lead_status || undefined) as LeadStatus | undefined,
+          adminNotes: i.admin_notes || i.adminNotes || undefined,
+          followUpDate: i.follow_up_date || i.followUpDate || undefined,
         }))
         .filter((i) => !deletedInquiryIds.has(i.id))
 
@@ -277,24 +295,67 @@ export async function getInquiries(): Promise<InquiryItem[]> {
         ...inquiriesStore.filter(i => !existingIds.has(i.id) && !deletedInquiryIds.has(i.id))
       ]
       inquiriesStore = combined
-      return inquiriesStore
+      return inquiriesStore.map(withMeta)
     }
   } catch (err) {
     console.warn('Supabase inquiries fetch fallback to store:', err)
   }
-  return inquiriesStore.filter((i) => !deletedInquiryIds.has(i.id))
+  return inquiriesStore.filter((i) => !deletedInquiryIds.has(i.id)).map(withMeta)
 }
 
-export async function addInquiry(inquiry: Omit<InquiryItem, 'id' | 'submittedAt'>): Promise<InquiryItem> {
-  const newInq: InquiryItem = {
-    ...inquiry,
-    id: `inq-${Date.now()}`,
-    submittedAt: new Date().toISOString(),
-  }
-  inquiriesStore = [newInq, ...inquiriesStore.filter((i) => !deletedInquiryIds.has(i.id))]
+export async function updateInquiry(id: string, patch: InquiryMeta): Promise<boolean> {
+  const clean: InquiryMeta = {}
+  if (patch.status !== undefined) clean.status = patch.status
+  if (patch.adminNotes !== undefined) clean.adminNotes = String(patch.adminNotes)
+  if (patch.followUpDate !== undefined) clean.followUpDate = String(patch.followUpDate)
+  inquiryMeta.set(id, { ...(inquiryMeta.get(id) || {}), ...clean })
+  inquiriesStore = inquiriesStore.map((i) => (i.id === id ? { ...i, ...clean } : i))
 
   try {
-    await supabase.from('inquiries').insert([
+    // Needs the columns from supabase_admin_upgrade.sql; harmless if they are missing.
+    const payload: Record<string, string> = {}
+    if (clean.status !== undefined) payload.lead_status = clean.status
+    if (clean.adminNotes !== undefined) payload.admin_notes = clean.adminNotes
+    if (clean.followUpDate !== undefined) payload.follow_up_date = clean.followUpDate
+    const { error } = await supabase.from('inquiries').update(payload).eq('id', id)
+    if (error) console.warn('Supabase inquiries lead fields not saved (run supabase_admin_upgrade.sql):', error.message)
+  } catch (err) {
+    console.error('Supabase inquiries update error:', err)
+  }
+  return true
+}
+
+export async function addInquiry(inquiry: Partial<InquiryItem> & { name: string; phone: string }): Promise<InquiryItem> {
+  const newId = inquiry.id || `inq-${Date.now()}`
+  const newSubAt = inquiry.submittedAt || new Date().toISOString()
+  const newInq: InquiryItem = {
+    id: newId,
+    name: String(inquiry.name || 'Client').trim(),
+    phone: String(inquiry.phone || '').trim(),
+    email: String(inquiry.email || '').trim(),
+    location: String(inquiry.location || '').trim(),
+    service: String(inquiry.service || '').trim(),
+    budget: String(inquiry.budget || '').trim(),
+    message: String(inquiry.message || '').trim(),
+    coordinates: String(inquiry.coordinates || '').trim(),
+    googleMapsUrl: String(inquiry.googleMapsUrl || '').trim(),
+    submittedAt: newSubAt,
+  }
+
+  const fingerprint = `${newInq.phone}_${newInq.name}_${newInq.message}`.toLowerCase()
+  inquiriesStore = [
+    newInq,
+    ...inquiriesStore.filter((i) => {
+      if (deletedInquiryIds.has(i.id)) return false
+      if (i.id === newInq.id) return false
+      const f = `${i.phone}_${i.name}_${i.message}`.toLowerCase()
+      if (f === fingerprint) return false
+      return true
+    })
+  ]
+
+  try {
+    await supabase.from('inquiries').upsert([
       {
         id: newInq.id,
         name: newInq.name,
